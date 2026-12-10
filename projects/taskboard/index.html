@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taskboard — drag-and-drop project board</title>
+<meta name="claude:search" content="A kanban-style project board built as a portfolio demo. Add, edit and drag task cards between Backlog, To do, In progress and Done, filter by label, search, and undo deletes; work is saved in the browser. Clean white columns on warm grey with an orange accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm tool for focused work; quiet chrome, the cards do the talking.
+   IDEA: a wall of index cards pinned in four columns.
+   PICTURE: the board itself, open mid-project.
+   COLOUR and TYPE: warm grey wall, white cards, ink text, one orange accent; Geist throughout.
+   LAYOUT: toolbar then four equal columns; columns scroll sideways on phones. */
+:root { color-scheme: light; --wall: #E9E8E4; --card: #fff; --ink: #1B1B1F; --muted: #67666D; --line: #D9D7D1; --accent: #FF5A1F; --accent-d: #D9430F; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; font: 15px/1.5 Geist, system-ui, sans-serif; color: var(--ink); background: var(--wall); min-height: 100vh; overflow-x: clip; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.bar { display: flex; align-items: center; gap: 14px; padding: 14px max(3vw, 14px); flex-wrap: wrap; }
+.bar h1 { font-size: 20px; margin: 0; display: flex; gap: 10px; align-items: center; }
+.bar h1 span { color: var(--muted); font-weight: 500; font-size: 15px; }
+.tools { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; align-items: center; }
+.search { position: relative; }
+.search input { min-height: 42px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px 0 36px; background: #fff; width: 220px; font-size: 16px; }
+.search svg { position: absolute; left: 11px; top: 12px; color: var(--muted); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { min-height: 42px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 0 14px; font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+.chip i { width: 9px; height: 9px; border-radius: 50%; }
+.chip[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn { min-height: 42px; border: 0; border-radius: 10px; padding: 0 16px; font-weight: 600; background: var(--accent); color: #fff; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { background: var(--accent-d); }
+.btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.btn.ghost:hover { background: #F4F3F0; }
+.btn.danger { background: #fff; color: #B42318; border: 1px solid #F1C4BF; }
+
+.progress { display: flex; align-items: center; gap: 10px; padding: 0 max(3vw, 14px) 12px; font-size: 14px; color: var(--muted); }
+.progress .m { flex: 0 1 240px; height: 8px; background: #D6D4CE; border-radius: 99px; overflow: hidden; }
+.progress .m span { display: block; height: 100%; background: var(--ink); transition: width .3s; }
+
+.board { display: grid; grid-template-columns: repeat(4, minmax(250px, 1fr)); gap: 14px; padding: 0 max(3vw, 14px) 30px; overflow-x: auto; align-items: start; }
+.col { background: #F5F4F1; border-radius: 14px; padding: 10px; min-height: 300px; display: flex; flex-direction: column; gap: 8px; }
+.col header { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 6px; }
+.col h2 { font-size: 15px; margin: 0; display: flex; gap: 8px; align-items: center; }
+.col h2 b { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.col h2 .over { color: #B42318; }
+.add-in { border: 0; background: transparent; width: 36px; height: 36px; border-radius: 8px; font-size: 20px; color: var(--muted); }
+.add-in:hover { background: #E8E6E1; color: var(--ink); }
+.list { display: flex; flex-direction: column; gap: 8px; min-height: 60px; flex: 1; border-radius: 10px; transition: background .15s; }
+.col.drop .list { background: #FFE6DB; outline: 2px dashed var(--accent); outline-offset: 2px; }
+.card { background: var(--card); border-radius: 10px; padding: 12px 12px 10px; box-shadow: 0 1px 0 #D9D7D1; border: 1px solid #ECEAE5; cursor: grab; touch-action: none; user-select: none; position: relative; }
+.card:hover { border-color: #CFCCC5; }
+.card.dragging { opacity: .35; }
+.ghostcard { position: fixed; pointer-events: none; z-index: 100; transform: rotate(2deg); box-shadow: 0 18px 40px rgba(0,0,0,.2); cursor: grabbing; }
+.card .lab { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+.card .lab i { width: 8px; height: 8px; border-radius: 50%; }
+.card h3 { font-size: 15px; font-weight: 600; margin: 4px 0 2px; line-height: 1.35; }
+.card p { margin: 0; font-size: 13px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card .meta { display: flex; gap: 10px; align-items: center; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.card .due.late { color: #B42318; font-weight: 600; }
+.card .due.soon { color: #A15C00; font-weight: 600; }
+.card .pri { margin-left: auto; display: flex; gap: 2px; align-items: flex-end; }
+.card .pri span { width: 4px; border-radius: 1px; background: #D6D4CE; }
+.card .pri span.on { background: var(--ink); }
+.done-col .card h3 { text-decoration: line-through; color: var(--muted); }
+.empty { text-align: center; color: var(--muted); font-size: 13px; padding: 18px 6px; border: 1.5px dashed var(--line); border-radius: 10px; }
+
+dialog { border: 0; border-radius: 16px; padding: 0; width: min(520px, calc(100% - 24px)); box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+dialog::backdrop { background: rgba(20,20,24,.45); }
+dialog form { padding: 22px; display: grid; gap: 14px; }
+dialog h2 { margin: 0; font-size: 19px; }
+dialog label { display: grid; gap: 5px; font-weight: 600; font-size: 14px; }
+dialog input, dialog select, dialog textarea { min-height: 44px; border: 1px solid #C9C6BF; border-radius: 10px; padding: 0 12px; font-size: 16px; font-weight: 400; background: #fff; }
+dialog textarea { padding: 10px 12px; min-height: 90px; resize: vertical; }
+dialog .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+dialog .acts { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+dialog .acts .danger { margin-right: auto; }
+dialog .err { color: #B42318; font-size: 13px; font-weight: 500; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; border-radius: 12px; padding: 10px 10px 10px 16px; display: flex; gap: 12px; align-items: center; opacity: 0; pointer-events: none; transition: .2s; z-index: 200; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast button { background: #fff; color: var(--ink); border: 0; border-radius: 8px; min-height: 36px; padding: 0 12px; font-weight: 600; }
+.note { font-size: 12px; color: var(--muted); padding: 0 max(3vw, 14px) 20px; }
+@media (pointer: coarse) { .card { touch-action: pan-y; } }
+@media (max-width: 700px) { .chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; } .chip { flex: none; } .search input { width: 100%; } .tools { margin-left: 0; width: 100%; } .search { flex: 1; } .board { grid-template-columns: repeat(4, 82vw); scroll-snap-type: x mandatory; } .col { scroll-snap-align: start; } dialog .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Website relaunch <span>Taskboard</span></h1>
+  <div class="tools">
+    <div class="search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search tasks" aria-label="Search tasks"></div>
+    <div class="chips" id="chips" aria-label="Filter by label"></div>
+    <button class="btn ghost" id="reset" title="Restore the sample board">Reset</button>
+    <button class="btn" id="newBtn"><svg viewBox="0 0 24 24" width="18" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>New task</button>
+  </div>
+</div>
+<div class="progress"><div class="m"><span id="pbar"></span></div><span id="ptext"></span></div>
+<main class="board" id="board" aria-label="Board"></main>
+<p class="note">Sample project for the demo. Drag cards between columns, or open a card to move it with the keyboard. Changes are saved in this browser.</p>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form id="form" method="dialog" novalidate>
+    <h2 id="dlgTitle">New task</h2>
+    <label>Title<input id="fTitle" required maxlength="120"><span class="err" id="fErr"></span></label>
+    <label>Details<textarea id="fDesc" maxlength="600"></textarea></label>
+    <div class="two">
+      <label>Column<select id="fCol"></select></label>
+      <label>Label<select id="fLab"></select></label>
+      <label>Priority<select id="fPri"><option value="1">Low</option><option value="2">Medium</option><option value="3">High</option></select></label>
+      <label>Due date<input id="fDue" type="date"></label>
+    </div>
+    <div class="acts"><button type="button" class="btn danger" id="del">Delete</button><button type="button" class="btn ghost" id="cancel">Cancel</button><button type="submit" class="btn" id="saveBtn">Create task</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="undo">Undo</button></div>
+
+<script>
+{
+  const COLS = [['backlog', 'Backlog'], ['todo', 'To do'], ['doing', 'In progress'], ['done', 'Done']];
+  const WIP = 3;
+  const LABELS = { design: ['Design', '#8B5CF6'], front: ['Front-end', '#FF5A1F'], back: ['Back-end', '#0E9F6E'], bug: ['Bug', '#E11D48'], content: ['Content', '#2563EB'] };
+  const pad = n => String(n).padStart(2, '0');
+  const day = d => { const t = new Date(); t.setDate(t.getDate() + d); return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`; };
+  const SAMPLE = () => [
+    ['backlog', 'Add dark mode', 'Respect the system setting and remember the choice.', 'front', 1, day(20)],
+    ['backlog', 'Write case study for the store build', 'Cover search, cart state and checkout decisions.', 'content', 1, ''],
+    ['backlog', 'Rate-limit the login endpoint', 'Five attempts per minute per IP, then a short lock.', 'back', 2, day(14)],
+    ['todo', 'Design the pricing page', 'Three plans, monthly and yearly toggle, FAQ below.', 'design', 2, day(5)],
+    ['todo', 'Build contact form validation', 'Inline errors, accessible messages, no page reload.', 'front', 3, day(2)],
+    ['todo', 'Products API: add pagination', 'Support ?page= and ?per_page= with sensible limits.', 'back', 2, day(6)],
+    ['doing', 'Responsive navigation', 'Collapse to a menu button below 860px, keep focus order.', 'front', 3, day(1)],
+    ['doing', 'Fix cart total rounding', 'Totals were off by a cent on some quantity changes.', 'bug', 3, day(-1)],
+    ['done', 'Set up the repo and deploy to GitHub Pages', '', 'back', 2, day(-6)],
+    ['done', 'Pick type and colour', 'Schibsted Grotesk, cobalt and sunflower.', 'design', 1, day(-8)]
+  ].map(([col, title, desc, lab, pri, due], i) => ({ id: 't' + i + Date.now().toString(36), col, title, desc, lab, pri, due }));
+
+  const KEY = 'taskboard-v1';
+  let tasks; try { tasks = JSON.parse(localStorage.getItem(KEY)); } catch {} if (!Array.isArray(tasks)) tasks = SAMPLE();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch {} };
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let q = '', labF = '';
+
+  $('#chips').innerHTML = `<button class="chip" data-lab="" aria-pressed="true">All</button>` + Object.entries(LABELS).map(([k, [n, c]]) => `<button class="chip" data-lab="${k}" aria-pressed="false"><i style="background:${c}"></i>${n}</button>`).join('');
+  $('#fCol').innerHTML = COLS.map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+  $('#fLab').innerHTML = Object.entries(LABELS).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('');
+
+  function dueInfo(due, col) {
+    if (!due) return '';
+    const [y, m, d] = due.split('-').map(Number);
+    const t = new Date(y, m - 1, d), now = new Date(); now.setHours(0, 0, 0, 0);
+    const diff = Math.round((t - now) / 864e5);
+    const txt = diff === 0 ? 'Due today' : diff === 1 ? 'Due tomorrow' : diff === -1 ? 'Due yesterday' : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    const cls = col === 'done' ? '' : diff < 0 ? 'late' : diff <= 1 ? 'soon' : '';
+    return `<span class="due ${cls}">${diff < 0 && col !== 'done' ? 'Overdue · ' : ''}${txt}</span>`;
+  }
+
+  function render() {
+    const match = t => (!labF || t.lab === labF) && (!q || (t.title + ' ' + t.desc).toLowerCase().includes(q));
+    $('#board').innerHTML = COLS.map(([k, name]) => {
+      const all = tasks.filter(t => t.col === k), shown = all.filter(match);
+      const over = k === 'doing' && all.length > WIP;
+      return `<section class="col ${k === 'done' ? 'done-col' : ''}" data-col="${k}" aria-label="${name}">
+        <header><h2>${name} <b class="${over ? 'over' : ''}">${all.length}${k === 'doing' ? ' / ' + WIP : ''}</b></h2><button class="add-in" data-new="${k}" aria-label="Add task to ${name}">+</button></header>
+        <div class="list">${shown.map(t => `<article class="card" data-id="${t.id}" tabindex="0" aria-label="${esc(t.title)}. ${LABELS[t.lab][0]}. Press Enter to edit.">
+          <span class="lab"><i style="background:${LABELS[t.lab][1]}"></i>${LABELS[t.lab][0]}</span>
+          <h3>${esc(t.title)}</h3>${t.desc ? `<p>${esc(t.desc)}</p>` : ''}
+          <div class="meta">${dueInfo(t.due, t.col)}<span class="pri" title="${['', 'Low', 'Medium', 'High'][t.pri]} priority">${[1, 2, 3].map(i => `<span class="${i <= t.pri ? 'on' : ''}" style="height:${4 + i * 3}px"></span>`).join('')}</span></div>
+        </article>`).join('') || `<div class="empty">${all.length ? 'No matches here' : 'Drop a card here'}</div>`}</div></section>`;
+    }).join('');
+    const done = tasks.filter(t => t.col === 'done').length;
+    $('#pbar').style.width = (tasks.length ? done / tasks.length * 100 : 0) + '%';
+    $('#ptext').textContent = `${done} of ${tasks.length} tasks done`;
+  }
+
+  /* Dialog */
+  let editing = null;
+  function open(task, col) {
+    editing = task || null;
+    $('#dlgTitle').textContent = task ? 'Edit task' : 'New task';
+    $('#saveBtn').textContent = task ? 'Save changes' : 'Create task';
+    $('#del').style.display = task ? '' : 'none';
+    $('#fTitle').value = task ? task.title : ''; $('#fDesc').value = task ? task.desc : '';
+    $('#fCol').value = task ? task.col : (col || 'todo'); $('#fLab').value = task ? task.lab : 'front';
+    $('#fPri').value = task ? task.pri : 2; $('#fDue').value = task ? task.due : '';
+    $('#fErr').textContent = ''; $('#fTitle').removeAttribute('aria-invalid');
+    $('#dlg').showModal(); $('#fTitle').focus();
+  }
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const title = $('#fTitle').value.trim();
+    if (!title) { $('#fErr').textContent = 'Give the task a title.'; $('#fTitle').setAttribute('aria-invalid', 'true'); $('#fTitle').focus(); return; }
+    const data = { title, desc: $('#fDesc').value.trim(), col: $('#fCol').value, lab: $('#fLab').value, pri: +$('#fPri').value, due: $('#fDue').value };
+    if (editing) Object.assign(editing, data); else tasks.push({ id: 't' + Date.now().toString(36), ...data });
+    save(); render(); $('#dlg').close();
+    showToast(editing ? 'Task saved' : 'Task created', false);
+  });
+  $('#cancel').onclick = () => $('#dlg').close();
+  let lastDeleted = null;
+  $('#del').onclick = () => {
+    const i = tasks.indexOf(editing); lastDeleted = [i, editing];
+    tasks.splice(i, 1); save(); render(); $('#dlg').close(); showToast('Task deleted', true);
+  };
+  $('#undo').onclick = () => { if (lastDeleted) { tasks.splice(lastDeleted[0], 0, lastDeleted[1]); lastDeleted = null; save(); render(); } $('#toast').classList.remove('show'); };
+  let tt;
+  function showToast(msg, undo) { $('#toastMsg').textContent = msg; $('#undo').style.display = undo ? '' : 'none'; $('#toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('show'), 5000); }
+
+  $('#newBtn').onclick = () => open();
+  $('#reset').onclick = () => { tasks = SAMPLE(); save(); render(); showToast('Sample board restored', false); };
+  $('#q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
+  $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-lab]'); if (!b) return; labF = b.dataset.lab; $('#chips').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); render(); });
+  $('#board').addEventListener('click', e => { const n = e.target.closest('[data-new]'); if (n) open(null, n.dataset.new); });
+  $('#board').addEventListener('keydown', e => { const c = e.target.closest('.card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(tasks.find(t => t.id === c.dataset.id)); } });
+  document.addEventListener('keydown', e => { if (e.key.toLowerCase() === 'n' && !e.target.closest('input, textarea, select, dialog')) { e.preventDefault(); open(); } });
+
+  /* Pointer drag and drop: works with mouse, pen and touch */
+  let drag = null;
+  $('#board').addEventListener('pointerdown', e => {
+    const card = e.target.closest('.card'); if (!card || e.button > 0) return;
+    drag = { card, id: card.dataset.id, x: e.clientX, y: e.clientY, moved: false, ghost: null };
+    card.setPointerCapture(e.pointerId);
+  });
+  $('#board').addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true; const r = drag.card.getBoundingClientRect();
+      drag.dx = drag.x - r.left; drag.dy = drag.y - r.top;
+      drag.ghost = drag.card.cloneNode(true); drag.ghost.classList.add('ghostcard'); drag.ghost.style.width = r.width + 'px';
+      document.body.appendChild(drag.ghost); drag.card.classList.add('dragging');
+    }
+    drag.ghost.style.left = e.clientX - drag.dx + 'px'; drag.ghost.style.top = e.clientY - drag.dy + 'px';
+    const over = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains('col'));
+    document.querySelectorAll('.col').forEach(c => c.classList.toggle('drop', c === over));
+    drag.over = over; drag.cy = e.clientY;
+  });
+  const endDrag = e => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    if (!d.moved) { open(tasks.find(t => t.id === d.id)); return; }
+    d.ghost.remove(); document.querySelectorAll('.col').forEach(c => c.classList.remove('drop'));
+    if (!d.over) { render(); return; }
+    const col = d.over.dataset.col, t = tasks.find(x => x.id === d.id);
+    const siblings = [...d.over.querySelectorAll('.card')].filter(c => c.dataset.id !== d.id);
+    const before = siblings.find(c => { const r = c.getBoundingClientRect(); return d.cy < r.top + r.height / 2; });
+    tasks.splice(tasks.indexOf(t), 1);
+    t.col = col;
+    if (before) tasks.splice(tasks.findIndex(x => x.id === before.dataset.id), 0, t); else {
+      const lastIdx = tasks.map(x => x.col).lastIndexOf(col); tasks.splice(lastIdx + 1, 0, t);
+    }
+    save(); render();
+    if (col === 'doing' && tasks.filter(x => x.col === 'doing').length > WIP) showToast(`In progress is over its limit of ${WIP}`, false);
+  };
+  $('#board').addEventListener('pointerup', endDrag);
+  $('#board').addEventListener('pointercancel', () => { if (drag && drag.ghost) drag.ghost.remove(); drag = null; render(); });
+
+  render();
+}
+</script>
+</body>
+</html>
