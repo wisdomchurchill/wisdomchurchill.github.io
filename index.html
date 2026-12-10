@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wisdom Churchill — Front-end developer</title>
+<meta name="claude:search" content="Personal portfolio of a front-end developer who is growing into back-end work. Shows four working projects inside live browser windows: an online store, a restaurant site, a Python API and a drag-and-drop task board, plus skills and contact details. Bold cobalt blue and white with sunflower yellow accents.">
+<meta name="description" content="Wisdom Churchill, front-end developer based in Ghana. Portfolio: an online store, a restaurant website, a Flask API and a task board, all working live in the page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, direct, a builder showing the work rather than talking about it.
+   IDEA: a workbench of open browser windows; every project runs live on the page.
+   PICTURE: three real, running sites fanned out across the cobalt hero.
+   COLOUR and TYPE: cobalt field, white, ink, sunflower accent; Schibsted Grotesk, JetBrains Mono only for code.
+   LAYOUT: full-bleed bands; work as large alternating window + text rows, 1240px max. */
+:root { --cobalt: #2338E8; --cobalt-d: #1A29B8; --tint: #EBEEFF; --sun: #FFD23F; --ink: #15161A; --muted: #5B5E6B; --line: #DCDFEA; --bg: #FFFFFF; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; font: 17px/1.6 "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); background: var(--bg); overflow-x: clip; }
+h1, h2, h3 { line-height: 1.05; margin: 0; letter-spacing: -.025em; text-wrap: balance; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(5vw, 18px); }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid transparent; font-size: 16px; }
+.btn-sun { background: var(--sun); color: var(--ink); }
+.btn-sun:hover { background: #FFDD66; }
+.btn-line { border-color: currentColor; }
+.btn-line:hover { background: rgba(255,255,255,.1); }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { background: #2B2D36; }
+.btn-out { border-color: var(--ink); }
+.btn-out:hover { background: var(--tint); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<style>
+.nav { position: sticky; top: 0; z-index: 50; background: var(--cobalt); color: #fff; transition: box-shadow .2s; }
+.nav.scrolled { box-shadow: 0 6px 24px rgba(10,20,90,.25); }
+.nav .wrap { display: flex; align-items: center; height: 68px; gap: 20px; }
+.mark { font-weight: 800; font-size: 19px; text-decoration: none; display: flex; align-items: center; gap: 10px; letter-spacing: -.02em; }
+.mark span { width: 34px; height: 34px; border-radius: 10px; background: var(--sun); color: var(--ink); display: grid; place-items: center; font-size: 15px; }
+.nav ul { display: flex; gap: 2px; margin: 0 0 0 auto; padding: 0; list-style: none; }
+.nav ul a { text-decoration: none; padding: 10px 14px; border-radius: 8px; font-weight: 500; }
+.nav ul a:hover { background: rgba(255,255,255,.12); }
+@media (max-width: 640px) { .nav ul a { padding: 10px 8px; font-size: 15px; } .mark b { display: none; } }
+</style>
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top"><span data-cfg="initials">WC</span><b data-cfg="name">Wisdom Churchill</b></a>
+    <ul><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+  </div>
+</nav>
+
+<style>
+.hero { background: var(--cobalt); color: #fff; padding-top: clamp(40px, 7vw, 96px); position: relative; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(90px, 14vw, 190px); background: var(--bg); }
+.hero-text { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.hero h1 { font-size: clamp(52px, 9vw, 124px); font-weight: 800; line-height: .92; letter-spacing: -.045em; }
+.hero .role { font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; margin: 18px 0 0; line-height: 1.2; color: var(--sun); letter-spacing: -.01em; }
+.hero .intro { margin: 0 0 6px; font-size: 18px; color: #DDE2FF; max-width: 42ch; }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.desk { position: relative; z-index: 2; margin-top: clamp(40px, 6vw, 72px); aspect-ratio: 2.25; }
+.desk .win { position: absolute; width: 60%; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.desk .w1 { left: 20%; top: 0; z-index: 3; }
+.desk .w2 { left: 0; top: 12%; transform: rotate(-4deg); z-index: 1; width: 44%; }
+.desk .w3 { right: 0; top: 14%; transform: rotate(4deg); z-index: 2; width: 44%; }
+.desk:hover .w2 { transform: rotate(-6deg) translateX(-12px); }
+.desk:hover .w3 { transform: rotate(6deg) translateX(12px); }
+.desk .label { position: absolute; z-index: 4; background: var(--sun); color: var(--ink); font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,.18); text-decoration: none; }
+.desk .label:hover { background: #fff; }
+.desk .l1 { left: 22%; top: -16px; } .desk .l2 { left: 2%; top: calc(12% - 20px); } .desk .l3 { right: 2%; top: calc(14% - 20px); }
+@media (max-width: 860px) { .hero-text { grid-template-columns: 1fr; gap: 14px; } }
+@media (max-width: 640px) {
+  .desk { aspect-ratio: auto; }
+  .desk .win { position: relative; width: 100%; left: 0; }
+  .desk .w2, .desk .w3, .desk .l2, .desk .l3 { display: none; }
+  .desk .l1 { left: 12px; }
+}
+
+/* Browser window, shared by hero and work */
+.win { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 70px rgba(8,16,80,.35), 0 0 0 1px rgba(0,0,0,.06); }
+.win-bar { height: 34px; background: #F1F2F6; display: flex; align-items: center; gap: 7px; padding: 0 12px; border-bottom: 1px solid #E2E4EC; }
+.win-bar i { width: 11px; height: 11px; border-radius: 50%; background: #D3D6E0; }
+.win-bar .url { margin-left: 10px; flex: 1; max-width: 360px; height: 22px; border-radius: 6px; background: #fff; font-size: 12px; color: var(--muted); display: flex; align-items: center; padding: 0 10px; overflow: hidden; white-space: nowrap; }
+.view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #F6F7FA; }
+.view iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; transform: scale(var(--s, .5)); pointer-events: none; background: #fff; }
+.view.live iframe { pointer-events: auto; }
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <div><h1 data-cfg="name">Wisdom Churchill</h1><p class="role">Front-end developer, now building back ends too.</p></div>
+      <div><p class="intro">I'm a Nigerian developer based in Ghana. I build fast, accessible websites with HTML, CSS and JavaScript, and I write Python APIs to power them. Every project below is running live on this page.</p>
+        <div class="ctas"><a class="btn btn-sun" href="#work">See my work</a><a class="btn btn-line" href="#contact">Get in touch</a></div></div>
+    </div>
+    <div class="desk">
+      <a class="label l1" href="#bazaarly">Bazaarly, online store</a><a class="label l2" href="#asanka">Asanka, restaurant</a><a class="label l3" href="#taskboard">Taskboard</a>
+      <div class="win w2"><div class="win-bar"><i></i><i></i><i></i><span class="url">asanka</span></div><div class="view" data-src="projects/asanka/index.html" data-eager></div></div>
+      <div class="win w3"><div class="win-bar"><i></i><i></i><i></i><span class="url">taskboard</span></div><div class="view" data-src="projects/taskboard/index.html" data-eager></div></div>
+      <div class="win w1"><div class="win-bar"><i></i><i></i><i></i><span class="url">bazaarly / home</span></div><div class="view" data-src="projects/bazaarly/index.html" data-eager></div></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.work { padding: clamp(40px, 6vw, 80px) 0 clamp(60px, 8vw, 110px); }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(36px, 5vw, 64px); }
+.sec-head h2 { font-size: clamp(40px, 5.4vw, 72px); font-weight: 800; }
+.sec-head p { margin: 0; color: var(--muted); max-width: 44ch; }
+.proj { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 60px); align-items: center; padding: clamp(28px, 4vw, 48px) 0; border-top: 2px solid var(--ink); }
+.proj.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.proj.flip .stage { order: 2; }
+.stage { position: relative; }
+.stage .win { box-shadow: 0 24px 60px rgba(20,30,90,.18), 0 0 0 1px rgba(0,0,0,.08); }
+.try { position: absolute; inset: 34px 0 0 0; display: grid; place-items: center; background: linear-gradient(to top, rgba(21,22,26,.35), rgba(21,22,26,0) 55%); opacity: 0; transition: opacity .2s; border: 0; color: #fff; width: 100%; }
+.stage:hover .try, .try:focus-visible { opacity: 1; }
+.try span { background: var(--ink); padding: 12px 20px; border-radius: 999px; font-weight: 600; align-self: end; margin-bottom: 22px; }
+.view.live + .try { display: none; }
+.proj h3 { font-size: clamp(30px, 3.2vw, 42px); font-weight: 800; }
+.proj .kind { color: var(--cobalt); font-weight: 600; margin: 8px 0 14px; font-size: 18px; }
+.proj p { margin: 0 0 14px; }
+.proj ul { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.proj li { padding-left: 22px; position: relative; font-size: 16px; }
+.proj li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 9px; height: 9px; border-radius: 2px; background: var(--sun); box-shadow: 0 0 0 1.5px var(--ink); }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+.stack span { font-size: 14px; font-weight: 600; background: var(--tint); color: var(--cobalt-d); padding: 4px 12px; border-radius: 999px; }
+.links { display: flex; gap: 10px; flex-wrap: wrap; }
+.links .btn { min-height: 46px; padding: 0 20px; }
+@media (max-width: 900px) { .proj, .proj.flip { grid-template-columns: 1fr; } .proj.flip .stage { order: 0; } .try { display: none; } }
+
+/* API explorer */
+.term { background: #0E1033; color: #E6E8FF; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(20,30,90,.25); font: 13.5px/1.55 "JetBrains Mono", ui-monospace, monospace; }
+.term .win-bar { background: #1A1D4A; border-color: #262A62; }
+.term .win-bar i { background: #3A3F80; }
+.term .win-bar .url { background: #0E1033; color: #9AA2E8; }
+.eps { display: flex; gap: 6px; padding: 12px; flex-wrap: wrap; border-bottom: 1px solid #262A62; }
+.eps button { font: 600 12.5px/1 "JetBrains Mono", monospace; border: 1px solid #343A86; background: transparent; color: #C5CAFF; border-radius: 8px; padding: 0 12px; min-height: 38px; }
+.eps button[aria-pressed=true] { background: var(--sun); color: var(--ink); border-color: var(--sun); }
+.eps b { color: #7CF0B6; margin-right: 6px; }
+.eps button[aria-pressed=true] b { color: var(--cobalt-d); }
+.term pre { margin: 0; padding: 16px 18px; height: 380px; overflow: auto; white-space: pre; }
+.term .req { color: #9AA2E8; }
+.term .k { color: #8FB4FF; } .term .s { color: #FFE08A; } .term .n { color: #7CF0B6; } .term .z { color: #FF9DB0; }
+.term .status { display: inline-block; padding: 1px 8px; border-radius: 6px; background: #164D38; color: #7CF0B6; margin-left: 6px; }
+.term .status.bad { background: #5A1E2C; color: #FF9DB0; }
+.term-foot { border-top: 1px solid #262A62; padding: 10px 18px; color: #9AA2E8; font-size: 12px; font-family: "Schibsted Grotesk", sans-serif; }
+</style>
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="sec-head"><h2>Selected work</h2><p>Rebuilds of real-world products under new names, plus the back end behind them. Hover a window and try it right here, or open it full screen.</p></div>
+
+    <article class="proj" id="bazaarly">
+      <div class="stage"><div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="url">bazaarly / home</span></div><div class="view" data-src="projects/bazaarly/index.html"></div><button class="try" data-try><span>Try it here</span></button></div></div>
+      <div>
+        <h3>Bazaarly</h3>
+        <p class="kind">A full online store, modelled on the biggest marketplaces</p>
+        <p>Everything a shopper expects, built from scratch with no framework: 36 products across 8 departments, all in one fast single-page app.</p>
+        <ul>
+          <li>Search with live suggestions and arrow-key navigation</li>
+          <li>Filters for department, price, rating, brand and fast delivery</li>
+          <li>Product pages with colour variants, gallery and reviews</li>
+          <li>Cart with save for later, a free-delivery meter and a three-step checkout</li>
+          <li>Payment is left out on purpose; orders and wishlist save in the browser</li>
+        </ul>
+        <div class="stack"><span>HTML</span><span>CSS Grid</span><span>JavaScript</span><span>Hash routing</span><span>localStorage</span></div>
+        <div class="links"><a class="btn btn-ink" href="projects/bazaarly/index.html" target="_blank" rel="noopener">Open live demo</a></div>
+      </div>
+    </article>
+
+    <article class="proj flip" id="asanka">
+      <div class="stage"><div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="url">asanka / menu</span></div><div class="view" data-src="projects/asanka/index.html"></div><button class="try" data-try><span>Try it here</span></button></div></div>
+      <div>
+        <h3>Asanka</h3>
+        <p class="kind">A website for a modern Ghanaian restaurant</p>
+        <p>Built after studying how the best restaurant sites put the menu, booking and opening hours one tap away, with food photography doing the selling.</p>
+        <ul>
+          <li>Menu with category tabs and vegetarian, gluten-free and not-spicy filters</li>
+          <li>Pickup ordering with quantities and real pickup time slots</li>
+          <li>Table booking with live availability, closed-day handling and inline errors</li>
+          <li>Opening hours that highlight today, and a fully responsive layout</li>
+        </ul>
+        <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive images</span><span>Form validation</span></div>
+        <div class="links"><a class="btn btn-ink" href="projects/asanka/index.html" target="_blank" rel="noopener">Open live demo</a></div>
+      </div>
+    </article>
+
+    <article class="proj" id="api">
+      <div class="stage"><div class="term" role="region" aria-label="API explorer">
+        <div class="win-bar"><i></i><i></i><i></i><span class="url">localhost:5000</span></div>
+        <div class="eps" id="eps"></div>
+        <pre id="out" tabindex="0" aria-live="polite"></pre>
+        <div class="term-foot">Real responses captured from the running API.</div>
+      </div></div>
+      <div>
+        <h3>Bazaarly API</h3>
+        <p class="kind">The back end for the store, in Python</p>
+        <p>A REST API with products, carts and orders. Totals are always worked out on the server, so a client can't change what an order costs.</p>
+        <ul>
+          <li>Search, filtering, sorting and pagination with checked query parameters</li>
+          <li>Carts that merge quantities and respect stock limits</li>
+          <li>Orders with validated input, delivery rules, tax and stock updates</li>
+          <li>Clear JSON errors that name the field at fault, covered by 11 tests</li>
+        </ul>
+        <div class="stack"><span>Python</span><span>Flask</span><span>SQLite</span><span>REST</span><span>pytest</span></div>
+        <p style="color:var(--muted);font-size:15px;margin:0">The code lives in a private repository; I can walk you through it on request.</p>
+      </div>
+    </article>
+
+    <article class="proj flip" id="taskboard">
+      <div class="stage"><div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="url">taskboard</span></div><div class="view" data-src="projects/taskboard/index.html"></div><button class="try" data-try><span>Try it here</span></button></div></div>
+      <div>
+        <h3>Taskboard</h3>
+        <p class="kind">A drag-and-drop project board</p>
+        <p>A kanban board for keeping a project moving. I wrote the drag and drop with pointer events, so it works with a mouse, a pen or a finger.</p>
+        <ul>
+          <li>Drag cards between columns and drop them exactly where you want</li>
+          <li>Create, edit and delete in a dialog, with undo after a delete</li>
+          <li>Search, label filters, due-date warnings and a work-in-progress limit</li>
+          <li>Keyboard support: press N for a new task, Enter to open a card</li>
+        </ul>
+        <div class="stack"><span>JavaScript</span><span>Pointer events</span><span>Dialog</span><span>localStorage</span></div>
+        <div class="links"><a class="btn btn-ink" href="projects/taskboard/index.html" target="_blank" rel="noopener">Open live demo</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.skills { background: var(--tint); padding: clamp(60px, 8vw, 110px) 0; }
+.skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.skill { background: #fff; border-radius: 18px; padding: 26px; }
+.skill h3 { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
+.skill .lvl { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+.skill dl { margin: 0; display: grid; gap: 12px; }
+.skill dt { font-weight: 700; }
+.skill dd { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.skill.main { background: var(--cobalt); color: #fff; }
+.skill.main .lvl, .skill.main dd { color: #DDE2FF; }
+@media (max-width: 900px) { .skill-grid { grid-template-columns: 1fr; } }
+</style>
+<section class="skills" id="skills">
+  <div class="wrap">
+    <div class="sec-head"><h2>Skills</h2><p>What I use every day, and what I'm getting better at each week.</p></div>
+    <div class="skill-grid">
+      <div class="skill main"><h3>Front end</h3><p class="lvl">My strongest work</p><dl>
+        <div><dt>HTML</dt><dd>Semantic, accessible markup, forms and SEO basics</dd></div>
+        <div><dt>CSS</dt><dd>Grid, Flexbox, responsive layouts, custom properties, animation</dd></div>
+        <div><dt>JavaScript</dt><dd>DOM, events, state, routing, fetch, localStorage, pointer events</dd></div>
+        <div><dt>Frameworks</dt><dd>Component-based UIs built on solid vanilla foundations</dd></div></dl></div>
+      <div class="skill"><h3>Back end</h3><p class="lvl">Growing fast</p><dl>
+        <div><dt>Python</dt><dd>Clean, readable scripts and small services</dd></div>
+        <div><dt>Flask</dt><dd>REST APIs, validation, error handling, CORS</dd></div>
+        <div><dt>SQL and SQLite</dt><dd>Schemas, joins, constraints and transactions</dd></div>
+        <div><dt>Testing</dt><dd>pytest for endpoints and business rules</dd></div></dl></div>
+      <div class="skill"><h3>Workflow</h3><p class="lvl">How the work gets shipped</p><dl>
+        <div><dt>Git and GitHub</dt><dd>Branches, pull requests and clear commits</dd></div>
+        <div><dt>GitHub Pages</dt><dd>Deploying static sites, like this one</dd></div>
+        <div><dt>DevTools</dt><dd>Debugging, performance and layout checks</dd></div>
+        <div><dt>Accessibility</dt><dd>Keyboard support, focus states, contrast, reduced motion</dd></div></dl></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about { padding: clamp(60px, 8vw, 110px) 0; }
+.about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(30px, 6vw, 90px); align-items: start; }
+.about h2 { font-size: clamp(40px, 5.4vw, 72px); font-weight: 800; }
+.me { margin: 30px 0 0; max-width: 420px; }
+.me img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; box-shadow: 16px 16px 0 var(--sun), 16px 16px 0 2px var(--ink); }
+.me figcaption { margin-top: 26px; font-size: 15px; color: var(--muted); }
+@media (max-width: 860px) { .me { max-width: 260px; margin-bottom: 10px; } }
+.about p { margin: 0 0 18px; font-size: 19px; max-width: 58ch; }
+.about p.lead { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.35; font-weight: 500; letter-spacing: -.01em; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 30px; border-top: 2px solid var(--ink); padding-top: 20px; }
+.ways b { display: block; font-size: 17px; margin-bottom: 4px; }
+.ways span { font-size: 15px; color: var(--muted); line-height: 1.5; display: block; }
+@media (max-width: 860px) { .about .wrap { grid-template-columns: 1fr; } .ways { grid-template-columns: 1fr; } }
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <div><h2>About me</h2>
+      <figure class="me"><img src="wisdom.jpg" alt="Wisdom Churchill smiling and giving a thumbs up" width="720" height="900" loading="lazy"><figcaption>Wisdom Churchill. Born in Nigeria, building in Ghana.</figcaption></figure></div>
+    <div>
+      <p class="lead">I'm Wisdom, and I like taking a site I use every day and working out exactly how it's put together, then building my own version from a blank file.</p>
+      <p>That's why most of my projects are rebuilds of real products under new names. It's the fastest way I know to learn how good interfaces handle the details: empty states, errors, keyboards, small screens.</p>
+      <p>I started on the front end with HTML, CSS and JavaScript, and I'm now writing the Python services behind the pages too, so I can build a feature from the database to the button.</p>
+      <div class="ways">
+        <div><b>Details first</b><span>Loading, empty and error states are part of the design, not an afterthought.</span></div>
+        <div><b>Works for everyone</b><span>Every project is keyboard-friendly and tested down to a 360px screen.</span></div>
+        <div><b>No magic</b><span>I can explain every line I ship, and I write it to be read.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact { background: var(--cobalt); color: #fff; padding: clamp(70px, 9vw, 130px) 0; }
+.contact h2 { font-size: clamp(48px, 8vw, 110px); font-weight: 800; letter-spacing: -.045em; line-height: .95; max-width: 12ch; }
+.contact p { color: #DDE2FF; font-size: 19px; max-width: 46ch; margin: 22px 0 30px; }
+.mail { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.mail a.addr { font-size: clamp(22px, 3vw, 36px); font-weight: 700; text-decoration: none; border-bottom: 3px solid var(--sun); padding-bottom: 2px; overflow-wrap: anywhere; }
+.mail a.addr:hover { color: var(--sun); }
+.socials { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 34px; }
+.foot { background: var(--ink); color: #B9BCC9; font-size: 14px; }
+.foot .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 22px; }
+.foot a { color: #fff; }
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build something good</h2>
+    <p>I'm interested in front-end and full-stack roles, freelance projects and collaborations. The quickest way to reach me is email.</p>
+    <div class="mail"><a class="addr" data-cfg="email" href="mailto:wisdomchurchill77@gmail.com">wisdomchurchill77@gmail.com</a><button class="btn btn-sun" id="copy">Copy email</button></div>
+    
+  </div>
+</section>
+<footer class="foot"><div class="wrap"><span>© <span id="year">2026</span> <span data-cfg="name">Wisdom Churchill</span>. Designed and built by hand.</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+  /* ---- Edit these to make the site yours ---- */
+  const CONFIG = {
+    name: 'Wisdom Churchill',
+    email: 'wisdomchurchill77@gmail.com'
+  };
+
+  const initials = CONFIG.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  document.querySelectorAll('[data-cfg]').forEach(el => {
+    const k = el.dataset.cfg;
+    if (k === 'name') el.textContent = CONFIG.name;
+    else if (k === 'initials') el.textContent = initials;
+    else if (k === 'email') { el.textContent = CONFIG.email; el.href = 'mailto:' + CONFIG.email; }
+  });
+  document.title = CONFIG.name + ' — Front-end developer';
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Live project windows: scale a 1280px-wide page into each frame */
+  const views = [...document.querySelectorAll('.view')];
+  const fit = v => v.style.setProperty('--s', v.clientWidth / 1280);
+  const ro = new ResizeObserver(es => es.forEach(e => fit(e.target)));
+  const mount = v => {
+    if (v.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.src = v.dataset.src; f.title = 'Live preview of ' + v.dataset.src.split('/')[1]; f.tabIndex = -1;
+    v.appendChild(f); fit(v); ro.observe(v);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { mount(e.target); io.unobserve(e.target); } }), { rootMargin: '300px' });
+  views.forEach(v => v.hasAttribute('data-eager') ? mount(v) : io.observe(v));
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-try]');
+    if (!t) return;
+    const v = t.parentElement.querySelector('.view');
+    mount(v); v.classList.add('live'); const f = v.querySelector('iframe'); f.tabIndex = 0; f.focus();
+  });
+
+  /* API explorer with captured responses */
+  const API = [
+    ['GET', '/api/products?q=headphones&per_page=2', 200, {"page":1,"pages":1,"per_page":2,"products":[{"brand":"Sonora","category":"electronics","discount_percent":28,"fast_delivery":true,"id":"p01","list_price":179.99,"price":129.99,"rating":4.6,"review_count":8421,"stock":3,"title":"Arc 300 wireless noise-cancelling headphones"},{"brand":"Sonora","category":"electronics","discount_percent":0,"fast_delivery":false,"id":"p06","list_price":null,"price":74.0,"rating":4.1,"review_count":1904,"stock":3,"title":"Halo over-ear studio headphones"}],"total":2}],
+    ['POST', '/api/carts/9f2c41ab7e10/items', 201, {"id":"9f2c41ab7e10","item_count":2,"items":[{"id":"p08","line_total":189.98,"price":94.99,"qty":2,"stock":40,"title":"Quiet 75 mechanical keyboard, hot-swappable"}],"subtotal":189.98}, '{ "product_id": "p08", "qty": 2 }'],
+    ['POST', '/api/orders', 201, null, '{ "cart_id": "9f2c41ab7e10", "name": "Ama Mensah",\n  "email": "ama@example.com", "speed": "fast", ... }'],
+    ['POST', '/api/orders', 400, {"error":"'email' must look like name@example.com.","field":"email"}, '{ "cart_id": "9f2c41ab7e10", "email": "not-an-email", ... }']
+  ];
+  const ORDER = {"address":"12 Oxford Street, Accra","created_at":"2026-12-10T18:42:07.311402+00:00","delivery":6.99,"email":"ama@example.com","eta":"2026-12-11","id":"BZ-6582E7F7","items":[{"product_id":"p08","qty":2,"title":"Quiet 75 mechanical keyboard, hot-swappable","unit_price":94.99}],"name":"Ama Mensah","speed":"fast","status":"placed","subtotal":189.98,"tax":9.5,"total":206.47};
+  API[2][3] = ORDER;
+  const hl = obj => JSON.stringify(obj, null, 2).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/("(?:[^"\\]|\\.)*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?/g, (m, str, colon, lit) =>
+      str ? (colon ? `<span class="k">${str}</span>${colon}` : `<span class="s">${str}</span>`) : lit ? `<span class="z">${m}</span>` : `<span class="n">${m}</span>`);
+  const eps = document.getElementById('eps'), out = document.getElementById('out');
+  const labels = ['Search products', 'Add to cart', 'Place order', 'Bad input'];
+  eps.innerHTML = API.map((a, i) => `<button data-ep="${i}" aria-pressed="${i === 0}"><b>${a[0]}</b>${labels[i]}</button>`).join('');
+  const show = i => {
+    const [m, path, code, res, bodyTxt] = API[i];
+    out.innerHTML = `<span class="req">$ curl -X ${m} localhost:5000${path}${bodyTxt ? ` \\\n    -d '${bodyTxt.replace(/</g, '&lt;')}'` : ''}</span>\n\nHTTP/1.1 <span class="status ${code >= 400 ? 'bad' : ''}">${code} ${{ 200: 'OK', 201: 'Created', 400: 'Bad Request' }[code]}</span>\n\n${hl(res)}`;
+    eps.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+  };
+  eps.addEventListener('click', e => { const b = e.target.closest('[data-ep]'); if (b) show(+b.dataset.ep); });
+  show(0);
+
+  /* Copy email */
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(CONFIG.email); copy.textContent = 'Email copied'; }
+    catch { copy.textContent = CONFIG.email; }
+    setTimeout(() => copy.textContent = 'Copy email', 2200);
+  });
+
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+}
+</script>
+</body>
+</html>
