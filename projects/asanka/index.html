@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asanka — Ghanaian kitchen, Accra</title>
+<meta name="claude:search" content="Website for Asanka, a fictional modern Ghanaian restaurant in Accra built as a portfolio demo. Browse an illustrated menu with dietary filters, order food for pickup and book a table with a reservation form. Tomato-red and gold design with top-down illustrated dishes and woven kente-style stripes.">
+<meta name="description" content="Asanka is a portfolio demo restaurant website: illustrated menu, pickup ordering and table reservations.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, generous, proud of the food; a neighbourhood favourite.
+   IDEA: a woven table mat set with clay bowls, the asanka at its centre.
+   PICTURE: top-down illustrated dishes on a kente-striped mat.
+   COLOUR and TYPE: tomato red (jollof) ground, gold, charcoal; Young Serif + Instrument Sans.
+   LAYOUT: full-bleed bands; menu as a two-column list with dish plates. */
+:root { --red: #B8231B; --red-d: #8F1912; --gold: #F2B705; --ink: #22130E; --paper: #FFFFFF; --sand: #FBF4EA; --muted: #6E5D55; --green: #2E7D32; --line: #EADFD2; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; font: 17px/1.6 "Instrument Sans", system-ui, sans-serif; color: var(--ink); background: var(--paper); overflow-x: clip; }
+h1, h2, h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+svg { display: block; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 max(5vw, 18px); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 2px solid transparent; font-weight: 600; text-decoration: none; font-size: 16px; }
+.btn-gold { background: var(--gold); color: var(--ink); }
+.btn-gold:hover { background: #FFCB2E; }
+.btn-line { border-color: currentColor; background: transparent; }
+.btn-line:hover { background: rgba(255,255,255,.12); }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { background: #3A2219; }
+.kente { height: 14px; background: repeating-linear-gradient(90deg, var(--gold) 0 28px, var(--ink) 28px 34px, var(--green) 34px 52px, var(--ink) 52px 58px, var(--red) 58px 86px, var(--ink) 86px 92px); }
+.demo { background: var(--ink); color: #E9DCD2; font-size: 13px; text-align: center; padding: 6px 12px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="demo">Portfolio demo. Asanka is a made-up restaurant; bookings and orders are not sent anywhere.</div>
+
+<style>
+.nav { position: sticky; top: 0; z-index: 30; background: var(--red); color: #fff; }
+.nav .wrap { display: flex; align-items: center; gap: 24px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Young Serif", serif; font-size: 26px; }
+.brand svg { width: 38px; height: 38px; }
+.nav ul { display: flex; gap: 4px; list-style: none; margin: 0 0 0 auto; padding: 0; }
+.nav ul a { text-decoration: none; padding: 10px 12px; border-radius: 8px; font-weight: 500; }
+.nav ul a:hover { background: rgba(255,255,255,.12); }
+.bag { position: relative; background: #fff; color: var(--ink); border: 0; border-radius: 999px; min-height: 44px; padding: 0 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.bag b { background: var(--red); color: #fff; border-radius: 999px; min-width: 24px; height: 24px; display: grid; place-items: center; font-size: 13px; padding: 0 6px; }
+.burger { display: none; background: none; border: 0; color: #fff; width: 44px; height: 44px; }
+@media (max-width: 860px) {
+  .nav ul { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--red-d); flex-direction: column; padding: 8px 18px 16px; }
+  .nav ul.open { display: flex; }
+  .burger { display: grid; place-items: center; margin-left: auto; }
+}
+</style>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#F2B705"/><circle cx="20" cy="20" r="12" fill="#8A4B2A"/><path d="M11 25 L29 15" stroke="#E7D3B0" stroke-width="5" stroke-linecap="round"/></svg>Asanka</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <ul id="navList">
+      <li><a href="#menu">Menu</a></li><li><a href="#story">Our story</a></li><li><a href="#evenings">Evenings</a></li><li><a href="#book">Book a table</a></li><li><a href="#visit">Visit</a></li>
+    </ul>
+    <button class="bag" id="bagBtn" aria-label="Open your pickup order">Order <b id="bagCount">0</b></button>
+  </div>
+</nav>
+
+<style>
+.hero { background: var(--red); color: #fff; position: relative; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 90px); }
+.hero h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: 1; }
+.hero p { font-size: 19px; max-width: 34ch; margin: 20px 0 28px; color: #FCE6DF; }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero .facts { display: flex; gap: 28px; margin-top: 34px; font-size: 15px; color: #FCE6DF; flex-wrap: wrap; }
+.hero .facts b { display: block; color: #fff; font-size: 17px; }
+.table { position: relative; aspect-ratio: 1.08; }
+.mat { position: absolute; inset: 8% 0 6% 4%; border-radius: 20px; transform: rotate(-4deg); background: repeating-linear-gradient(90deg, #F2B705 0 44px, #22130E 44px 52px, #2E7D32 52px 80px, #22130E 80px 88px, #E9DCC9 88px 120px, #22130E 120px 128px); box-shadow: 0 30px 60px rgba(60,0,0,.35); }
+.mat::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: repeating-linear-gradient(0deg, rgba(0,0,0,.08) 0 3px, transparent 3px 9px); }
+.table .d { position: absolute; filter: drop-shadow(0 14px 18px rgba(40,0,0,.35)); }
+.table .d img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: clamp(5px, 1vw, 10px) solid #F7F3EE; }
+.table .d1 { width: 56%; left: 22%; top: 18%; animation: settle 1s cubic-bezier(.2,.8,.2,1) both; }
+.table .d2 { width: 38%; left: -2%; top: 52%; }
+.table .d3 { width: 26%; right: 0; top: 4%; }
+.table .d4 { width: 34%; right: 2%; top: 58%; }
+@keyframes settle { from { transform: translateY(-30px) rotate(-20deg); opacity: 0; } }
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .table { max-width: 520px; width: 100%; margin: 0 auto; } }
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Ghanaian cooking, done slowly</h1>
+      <p>Smoky jollof, waakye with all the trimmings and fresh tilapia off the grill, in the heart of Osu.</p>
+      <div class="ctas"><a class="btn btn-gold" href="#book">Book a table</a><a class="btn btn-line" href="#menu">Order for pickup</a></div>
+      <div class="facts"><span>Open today<b id="todayHours">12:00 – 22:00</b></span><span>Find us<b>Oxford Street, Osu</b></span></div>
+    </div>
+    <div class="table" aria-hidden="true">
+      <div class="mat"></div>
+      <div class="d d2" id="hd2"></div><div class="d d3" id="hd3"></div><div class="d d4" id="hd4"></div><div class="d d1" id="hd1"></div>
+    </div>
+  </div>
+</header>
+<div class="kente"></div>
+
+<style>
+.menu { padding: clamp(56px, 7vw, 100px) 0; background: var(--sand); }
+.menu-head { display: flex; justify-content: space-between; gap: 24px; align-items: end; flex-wrap: wrap; margin-bottom: 28px; }
+.menu-head h2 { font-size: clamp(36px, 4.4vw, 52px); }
+.menu-head p { margin: 10px 0 0; color: var(--muted); max-width: 52ch; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px; margin: 0 -4px 14px; scrollbar-width: none; }
+.tabs button { flex: none; border: 2px solid var(--ink); background: transparent; border-radius: 999px; min-height: 44px; padding: 0 18px; font-weight: 600; }
+.tabs button[aria-selected=true] { background: var(--ink); color: #fff; }
+.diet { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; font-size: 15px; }
+.diet label { display: flex; gap: 8px; align-items: center; cursor: pointer; min-height: 32px; }
+.diet input { width: 20px; height: 20px; accent-color: var(--red); }
+.dishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
+.item { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 18px; align-items: center; background: #fff; border-radius: 20px; padding: 14px 18px 14px 14px; }
+.item img { width: 116px; height: 116px; object-fit: cover; border-radius: 16px; display: block; }
+.item h3 { font-size: 22px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.item h3 span { font-family: "Instrument Sans", sans-serif; font-size: 17px; font-weight: 700; white-space: nowrap; }
+.item p { margin: 6px 0 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.item .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tag { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px; background: #F4ECE2; }
+.tag.v { background: #E3F1E1; color: #1E5E22; }
+.tag.s { background: #FDE3DD; color: var(--red-d); }
+.tag.g { background: #FFF2C4; color: #6B5200; }
+.add { margin-left: auto; border: 0; background: var(--red); color: #fff; border-radius: 999px; min-height: 40px; padding: 0 16px; font-weight: 600; font-size: 15px; }
+.add:hover { background: var(--red-d); }
+.add.in { background: var(--ink); }
+.none { grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--muted); }
+@media (max-width: 900px) { .dishes { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .item { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; } .item img { width: 84px; height: 84px; } .item h3 { font-size: 19px; flex-direction: column; gap: 2px; } }
+</style>
+<section class="menu" id="menu" aria-labelledby="menuTitle">
+  <div class="wrap">
+    <div class="menu-head"><div><h2 id="menuTitle">The menu</h2><p>Everything is cooked to order from market produce. Add dishes to collect from our counter; prices in Ghana cedis.</p></div></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="diet" id="diet">
+      <label><input type="checkbox" value="v"> Vegetarian</label>
+      <label><input type="checkbox" value="g"> Gluten-free</label>
+      <label><input type="checkbox" value="mild"> Not spicy</label>
+    </div>
+    <div class="dishes" id="dishes" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.story { padding: clamp(56px, 7vw, 100px) 0; }
+.story .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.story .pot { width: 100%; }
+.story .pot img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; box-shadow: 14px 14px 0 var(--gold); }
+.story h2 { font-size: clamp(34px, 4vw, 48px); margin-bottom: 18px; }
+.story p { max-width: 60ch; }
+.story dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 30px 0 0; border-top: 2px solid var(--ink); padding-top: 18px; }
+.story dt { font-family: "Young Serif", serif; font-size: 34px; color: var(--red); }
+.story dd { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 860px) { .story .wrap { grid-template-columns: 1fr; } .story .pot { max-width: 420px; } .story .pot img { aspect-ratio: 4 / 3; } }
+</style>
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="pot" id="storyPot" aria-hidden="true"></div>
+    <div>
+      <h2>Named after the bowl at the heart of every Ghanaian kitchen</h2>
+      <p>An asanka is the ridged clay bowl used to grind pepper, tomato and onion into the base of almost every stew. We grind ours the same way each morning, and build the menu around what comes in from Makola market.</p>
+      <p>Chef Efua Boateng opened Asanka with one idea: home cooking from across Ghana, served with the care of a special occasion.</p>
+      <dl><div><dt>6 hrs</dt><dd>to smoke our jollof base</dd></div><div><dt>16</dt><dd>regional dishes on the menu</dd></div><div><dt>48</dt><dd>seats, plus a garden terrace</dd></div></dl>
+      <p style="font-size:13px;color:var(--muted);margin-top:18px">Chef, story and figures are written for this demo.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.evenings { background: var(--ink); color: #fff; padding: clamp(56px, 7vw, 96px) 0; }
+.evenings h2 { font-size: clamp(34px, 4vw, 48px); margin-bottom: 8px; }
+.evenings > .wrap > p { color: #D9C9BF; margin: 0 0 30px; }
+.ev { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid #5A4038; }
+.ev article { padding: 24px 24px 24px 0; border-right: 1px solid #5A4038; }
+.ev article + article { padding-left: 24px; }
+.ev article:last-child { border-right: 0; }
+.ev .day { color: var(--gold); font-weight: 600; }
+.ev h3 { font-size: 26px; margin: 6px 0 8px; }
+.ev p { color: #D9C9BF; margin: 0; font-size: 15px; }
+@media (max-width: 760px) { .ev { grid-template-columns: 1fr; } .ev article, .ev article + article { padding: 20px 0; border-right: 0; border-bottom: 1px solid #5A4038; } }
+</style>
+<section class="evenings" id="evenings">
+  <div class="wrap">
+    <h2>Evenings at Asanka</h2>
+    <p>Something on every week. No ticket needed; booking is a good idea on Fridays.</p>
+    <div class="ev">
+      <article><span class="day">Wednesdays, from 18:00</span><h3>Grill night</h3><p>Whole tilapia, suya and chinchinga straight from the charcoal, with fresh pepper sauces.</p></article>
+      <article><span class="day">Fridays, from 19:30</span><h3>Live highlife</h3><p>A four-piece band plays highlife classics on the terrace until late.</p></article>
+      <article><span class="day">Sundays, 12:00 – 16:00</span><h3>Family lunch</h3><p>Fufu and light soup for the table, kids' portions and a slower pace.</p></article>
+    </div>
+  </div>
+</section>
+<div class="kente"></div>
+
+<style>
+.book { padding: clamp(56px, 7vw, 100px) 0; background: var(--sand); }
+.book .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 70px); align-items: start; }
+.book h2 { font-size: clamp(34px, 4vw, 48px); margin-bottom: 14px; }
+.book .side p { color: var(--muted); }
+form.res { background: #fff; border-radius: 24px; padding: clamp(20px, 3vw, 34px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.res .full { grid-column: 1 / -1; }
+.res label, .res fieldset > legend { font-weight: 600; font-size: 15px; display: flex; flex-direction: column; gap: 6px; }
+.res input, .res select, .res textarea { min-height: 48px; border: 1.5px solid #CDBFB2; border-radius: 12px; padding: 0 14px; font-size: 16px; font-weight: 400; background: #fff; }
+.res textarea { padding: 12px 14px; min-height: 90px; resize: vertical; }
+.res input:focus, .res select:focus, .res textarea:focus { border-color: var(--red); outline: 3px solid #F9D3CB; }
+.res [aria-invalid=true] { border-color: var(--red); }
+.res .err { color: var(--red); font-size: 13px; font-weight: 500; }
+.res fieldset { border: 0; padding: 0; margin: 0; }
+.slots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.slots button { min-height: 44px; min-width: 76px; border-radius: 10px; border: 1.5px solid #CDBFB2; background: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.slots button[aria-pressed=true] { background: var(--red); border-color: var(--red); color: #fff; }
+.slots button:disabled { opacity: .4; text-decoration: line-through; cursor: not-allowed; }
+.guests { display: inline-flex; align-items: center; border: 1.5px solid #CDBFB2; border-radius: 12px; overflow: hidden; width: fit-content; }
+.guests button { width: 48px; height: 46px; border: 0; background: #fff; font-size: 20px; font-weight: 700; }
+.guests button:hover { background: var(--sand); }
+.guests output { min-width: 90px; text-align: center; font-weight: 600; }
+.confirm { background: #fff; border-radius: 24px; padding: 34px; border-top: 8px solid var(--green); }
+.confirm h3 { font-size: 30px; margin-bottom: 10px; }
+.confirm dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 18px 0; }
+.confirm dt { color: var(--muted); }
+.confirm dd { margin: 0; font-weight: 600; }
+@media (max-width: 860px) { .book .wrap { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { form.res { grid-template-columns: 1fr; } }
+</style>
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="side">
+      <h2>Book a table</h2>
+      <p>We hold tables for 15 minutes. For groups larger than 10, or to book the whole terrace, call us on +233 30 000 0000.</p>
+      <p>Greyed-out times are already full.</p>
+    </div>
+    <div id="bookBox">
+      <form class="res" id="resForm" novalidate>
+        <label>Date<input type="date" id="rDate" name="date" required><span class="err" id="rDate-err"></span></label>
+        <div><span style="font-weight:600;font-size:15px">Guests</span>
+          <div class="guests" style="margin-top:6px"><button type="button" id="gMinus" aria-label="Fewer guests">−</button><output id="gOut" aria-live="polite">2 guests</output><button type="button" id="gPlus" aria-label="More guests">+</button></div></div>
+        <fieldset class="full"><legend>Time</legend><div class="slots" id="slots"></div><span class="err" id="slot-err"></span></fieldset>
+        <label>Name<input id="rName" name="name" autocomplete="name" required><span class="err" id="rName-err"></span></label>
+        <label>Phone<input id="rPhone" name="phone" type="tel" autocomplete="tel" required><span class="err" id="rPhone-err"></span></label>
+        <label class="full">Email<input id="rEmail" name="email" type="email" autocomplete="email" required><span class="err" id="rEmail-err"></span></label>
+        <label class="full">Occasion or requests (optional)<textarea id="rNote" name="note" placeholder="Birthday, high chair, allergies..."></textarea></label>
+        <div class="full"><button class="btn btn-ink" type="submit">Request booking</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.visit { padding: clamp(56px, 7vw, 100px) 0; }
+.visit .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 70px); align-items: start; }
+.visit h2 { font-size: clamp(34px, 4vw, 48px); margin-bottom: 18px; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; white-space: nowrap; }
+.hours tr.today td { font-weight: 700; color: var(--red); }
+.contact { margin-top: 24px; display: grid; gap: 4px; }
+.map { border-radius: 24px; overflow: hidden; background: #F3EBDD; aspect-ratio: 1.15; }
+.map svg { width: 100%; height: 100%; }
+@media (max-width: 860px) { .visit .wrap { grid-template-columns: 1fr; } }
+</style>
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div>
+      <h2>Visit us</h2>
+      <table class="hours" aria-label="Opening hours"><tbody id="hours"></tbody></table>
+      <div class="contact"><b>Oxford Street, Osu, Accra</b><span>Two minutes' walk from the Danquah Circle</span><span>+233 30 000 0000 · hello@asanka.example</span></div>
+    </div>
+    <div class="map" aria-label="Map showing Asanka on Oxford Street near Danquah Circle">
+      <svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="350" fill="#F3EBDD"/>
+        <path d="M0 230 C90 210 160 250 400 200" stroke="#BFD9E6" stroke-width="40" fill="none"/>
+        <g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M40 0 L120 350"/><path d="M0 90 L400 140"/><path d="M260 0 L300 350"/><path d="M0 300 L400 280"/></g>
+        <path d="M150 0 L210 350" stroke="#F2B705" stroke-width="16" fill="none"/>
+        <circle cx="170" cy="118" r="26" fill="none" stroke="#fff" stroke-width="12"/>
+        <rect x="60" y="150" width="70" height="44" rx="6" fill="#E3D6C2"/><rect x="230" y="160" width="50" height="60" rx="6" fill="#E3D6C2"/><rect x="310" y="40" width="70" height="70" rx="6" fill="#D6E8C8"/>
+        <text x="216" y="60" font-family="Instrument Sans, sans-serif" font-size="13" fill="#6E5D55" transform="rotate(80 216 60)">Oxford Street</text>
+        <text x="64" y="112" font-family="Instrument Sans, sans-serif" font-size="12" fill="#6E5D55">Danquah Circle</text>
+        <g transform="translate(192 196)"><path d="M0 0 C-22 -26 -22 -50 0 -50 C22 -50 22 -26 0 0Z" fill="#B8231B"/><circle cx="0" cy="-34" r="8" fill="#fff"/></g>
+        <rect x="214" y="150" width="70" height="26" rx="13" fill="#22130E"/><text x="249" y="168" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600" fill="#fff">Asanka</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot { background: var(--red); color: #fff; padding: 40px 0; }
+.foot .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+.foot p { margin: 0; color: #FCE6DF; font-size: 14px; }
+</style>
+<div class="kente"></div>
+<footer class="foot"><div class="wrap"><a class="brand" href="#top" style="color:#fff">Asanka</a><p>A front-end portfolio project. Restaurant, chef and contact details are invented. Photos from Unsplash.</p></div></footer>
+
+<style>
+.scrim { position: fixed; inset: 0; background: rgba(34,19,14,.55); z-index: 50; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.scrim.open { opacity: 1; pointer-events: auto; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: #fff; z-index: 60; transform: translateX(100%); transition: transform .28s ease; display: flex; flex-direction: column; }
+.drawer.open { transform: none; }
+.drawer header { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+.drawer header h2 { font-size: 26px; }
+.drawer .x { width: 44px; height: 44px; border: 0; background: var(--sand); border-radius: 50%; font-size: 22px; }
+.drawer .body { flex: 1; overflow-y: auto; padding: 8px 22px; }
+.line { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.line img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; display: block; }
+.line b { display: block; font-weight: 600; }
+.line small { color: var(--muted); }
+.qty { display: inline-flex; align-items: center; gap: 2px; }
+.qty button { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; font-weight: 700; }
+.qty span { min-width: 24px; text-align: center; font-weight: 600; }
+.drawer footer { padding: 18px 22px; border-top: 1px solid var(--line); display: grid; gap: 12px; background: var(--sand); }
+.drawer .row { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.drawer .row.total { font-weight: 700; font-size: 19px; }
+.drawer label { font-weight: 600; font-size: 14px; display: grid; gap: 4px; }
+.drawer select, .drawer input { min-height: 44px; border: 1.5px solid #CDBFB2; border-radius: 10px; padding: 0 12px; font-size: 16px; background: #fff; }
+.empty { text-align: center; padding: 40px 10px; color: var(--muted); }
+.empty img { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; margin: 0 auto 14px; display: block; }
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; opacity: 0; transition: .2s; z-index: 70; pointer-events: none; max-width: calc(100% - 24px); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your pickup order" aria-hidden="true">
+  <header><h2>Pickup order</h2><button class="x" id="closeBag" aria-label="Close order">×</button></header>
+  <div class="body" id="bagBody"></div>
+  <footer id="bagFoot"></footer>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const MENU = [
+    ['starters', 'Kelewele', 'Spiced ripe plantain cubes, fried crisp, with roasted groundnuts.', 35, 'kelewele', 'v g', true],
+    ['starters', 'Chinchinga', 'Beef skewers rubbed with suya spice, grilled over charcoal.', 55, 'suya', 'g', true],
+    ['starters', 'Garden salad', 'Lettuce, tomato, boiled egg and sweetcorn with a lime and shito dressing.', 40, 'salad', 'v g', false],
+    ['starters', 'Bofrot', 'Warm puff-puff doughnuts dusted with sugar. Six to a plate.', 25, 'bofrot', 'v', false],
+    ['mains', 'Smoky jollof with chicken', 'Our signature party jollof, grilled chicken leg and fried plantain.', 95, 'jollof', 'g', true],
+    ['mains', 'Waakye special', 'Rice and beans with egg, gari, spaghetti, shito and tomato stew.', 85, 'waakye', '', true],
+    ['mains', 'Red red', 'Black-eyed bean stew in red palm oil with fried plantain.', 70, 'redred', 'v g', false],
+    ['mains', 'Fufu and light soup', 'Pounded cassava and plantain in tomato and goat light soup.', 110, 'fufu', 'g', true],
+    ['mains', 'Abenkwan with fufu', 'Rich palm-nut soup with smoked fish and goat.', 115, 'palmnut', 'g', true],
+    ['grill', 'Banku and grilled tilapia', 'Whole tilapia, fermented corn and cassava banku, fresh pepper and onion.', 140, 'banku', 'g', true],
+    ['grill', 'Suya platter', 'Mixed beef and chicken suya with onion, tomato and yaji.', 120, 'suya', 'g', true],
+    ['sides', 'Fried yam and shito', 'Golden yam chips with black pepper shito.', 30, 'yam', 'v g', true],
+    ['sides', 'Fried plantain', 'Ripe plantain, sliced and fried soft.', 20, 'kelewele', 'v g', false],
+    ['drinks', 'Sobolo', 'Chilled hibiscus with ginger, pineapple and cloves.', 22, 'sobolo', 'v g', false],
+    ['drinks', 'Fresh pineapple-ginger juice', 'Pressed to order.', 25, 'juice', 'v g', false],
+    ['desserts', 'Coconut and fruit plate', 'Fresh coconut with pawpaw and pineapple.', 30, 'coconut', 'v g', false]
+  ].map(([cat, name, desc, price, art, diet, spicy], i) => ({ id: 'm' + i, cat, name, desc, price, art, v: diet.includes('v'), g: diet.includes('g'), spicy }));
+  const PHOTOS = ['kelewele', 'chinchinga', 'salad', 'bofrot', 'jollof', 'waakye', 'redred', 'fufu', 'abenkwan', 'banku', 'suya', 'yam', 'plantain', 'sobolo', 'juice', 'coconut'];
+  MENU.forEach((m, i) => { m.photo = PHOTOS[i]; });
+  const photo = (name, alt = '', lazy = true) => `<img src="img/${name}.jpg" alt="${alt}" ${lazy ? 'loading="lazy"' : ''} decoding="async" width="700" height="700">`;
+  const CATS = [['all', 'All'], ['starters', 'Starters'], ['mains', 'Mains'], ['grill', 'From the grill'], ['sides', 'Sides'], ['drinks', 'Drinks'], ['desserts', 'Desserts']];
+  const $ = s => document.querySelector(s);
+  const ced = n => 'GH₵ ' + n.toFixed(2);
+  const KEY = 'asanka-v1';
+  let st; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { st = {}; }
+  const bag = st.bag || {};
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ bag })); } catch {} };
+  let cat = 'all';
+  const diet = new Set();
+
+  /* Hero and story pictures */
+  $('#hd1').innerHTML = photo('jollof', 'Smoky jollof with grilled chicken', false); $('#hd2').innerHTML = photo('banku', 'Grilled tilapia', false); $('#hd3').innerHTML = photo('sobolo', 'Sobolo', false); $('#hd4').innerHTML = photo('bofrot', 'Bofrot', false);
+  $('#storyPot').innerHTML = '<img src="img/pots.jpg" alt="Clay pots of stews and soups" loading="lazy" width="1400" height="1050">';
+
+  /* Menu */
+  $('#tabs').innerHTML = CATS.map(([id, l]) => `<button role="tab" data-cat="${id}" aria-selected="${id === cat}">${l}</button>`).join('');
+  function renderMenu() {
+    const list = MENU.filter(m => (cat === 'all' || m.cat === cat) && (!diet.has('v') || m.v) && (!diet.has('g') || m.g) && (!diet.has('mild') || !m.spicy));
+    $('#dishes').innerHTML = list.length ? list.map(m => `<article class="item">${photo(m.photo, m.name)}
+      <div><h3>${m.name}<span>${ced(m.price)}</span></h3><p>${m.desc}</p>
+      <div class="meta">${m.v ? '<span class="tag v">Vegetarian</span>' : ''}${m.g ? '<span class="tag g">Gluten-free</span>' : ''}${m.spicy ? '<span class="tag s">Spicy</span>' : ''}
+      <button class="add ${bag[m.id] ? 'in' : ''}" data-add="${m.id}" aria-label="Add ${m.name} to order">${bag[m.id] ? bag[m.id] + ' in order' : 'Add'}</button></div></div></article>`).join('')
+      : `<p class="none">No dishes match these filters. Try clearing one.</p>`;
+  }
+  $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; $('#tabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b)); renderMenu(); });
+  $('#diet').addEventListener('change', e => { e.target.checked ? diet.add(e.target.value) : diet.delete(e.target.value); renderMenu(); });
+
+  /* Pickup bag */
+  const byId = Object.fromEntries(MENU.map(m => [m.id, m]));
+  let orderDone = null;
+  function slotsFrom(stepMin, count) {
+    const out = [], t = new Date(); t.setMinutes(Math.ceil((t.getMinutes() + 30) / 15) * 15, 0, 0);
+    for (let i = 0; i < count; i++) { const h = t.getHours(); if (h >= 12 && h < 22) out.push(t.toTimeString().slice(0, 5)); t.setMinutes(t.getMinutes() + stepMin); }
+    return out;
+  }
+  function renderBag() {
+    const ids = Object.keys(bag).filter(id => bag[id] > 0 && byId[id]);
+    const n = ids.reduce((a, id) => a + bag[id], 0);
+    $('#bagCount').textContent = n;
+    if (orderDone) {
+      $('#bagBody').innerHTML = `<div class="empty" style="color:var(--ink)">${photo('spread', 'Jollof and grilled fish')}<h3 style="font-size:26px">Order ${orderDone.no} is in</h3><p style="color:var(--muted)">Collect at the counter at <b>${orderDone.time}</b>, ${orderDone.name}. Pay when you collect.</p><p style="font-size:13px;color:var(--muted)">Demo only: no order was sent to a kitchen.</p></div>`;
+      $('#bagFoot').innerHTML = `<button class="btn btn-ink" id="newOrder">Start a new order</button>`;
+      return;
+    }
+    if (!ids.length) {
+      $('#bagBody').innerHTML = `<div class="empty">${photo('kelewele', 'Kelewele')}<p>Your order is empty. Add dishes from the menu and collect them from our counter.</p></div>`;
+      $('#bagFoot').innerHTML = `<a class="btn btn-ink" href="#menu" id="toMenu">Browse the menu</a>`;
+      return;
+    }
+    const sub = ids.reduce((a, id) => a + byId[id].price * bag[id], 0);
+    const pack = 5;
+    const times = slotsFrom(15, 40);
+    $('#bagBody').innerHTML = ids.map(id => { const m = byId[id]; return `<div class="line">${photo(m.photo, m.name)}<div><b>${m.name}</b><small>${ced(m.price)} each</small></div>
+      <div class="qty"><button data-q="${id}" data-d="-1" aria-label="One less ${m.name}">−</button><span>${bag[id]}</span><button data-q="${id}" data-d="1" aria-label="One more ${m.name}">+</button></div></div>`; }).join('');
+    $('#bagFoot').innerHTML = `<div class="row"><span>Subtotal</span><span>${ced(sub)}</span></div><div class="row"><span>Packaging</span><span>${ced(pack)}</span></div>
+      <div class="row total"><span>Total, pay on pickup</span><span>${ced(sub + pack)}</span></div>
+      <label>Pickup time<select id="pTime">${times.length ? times.map(t => `<option>${t}</option>`).join('') : '<option value="">Tomorrow, 12:30</option>'}</select></label>
+      <label>Your name<input id="pName" autocomplete="name" placeholder="So we can call you"></label>
+      <button class="btn btn-gold" id="placeBag">Place pickup order</button>`;
+  }
+  let tt;
+  const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); };
+  const openBag = open => { $('#drawer').classList.toggle('open', open); $('#scrim').classList.toggle('open', open); $('#drawer').setAttribute('aria-hidden', !open); if (open) $('#closeBag').focus(); };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button, a'); if (!b) return;
+    if (b.dataset.add) { orderDone = null; bag[b.dataset.add] = (bag[b.dataset.add] || 0) + 1; save(); renderBag(); renderMenu(); toast(byId[b.dataset.add].name + ' added to your order'); }
+    else if (b.dataset.q) { bag[b.dataset.q] = Math.max(0, bag[b.dataset.q] + +b.dataset.d); if (!bag[b.dataset.q]) delete bag[b.dataset.q]; save(); renderBag(); renderMenu(); }
+    else if (b.id === 'bagBtn') openBag(true);
+    else if (b.id === 'closeBag' || b.id === 'toMenu') openBag(false);
+    else if (b.id === 'newOrder') { orderDone = null; renderBag(); }
+    else if (b.id === 'placeBag') {
+      const name = $('#pName').value.trim();
+      if (!name) { $('#pName').setAttribute('aria-invalid', 'true'); $('#pName').focus(); $('#pName').placeholder = 'Enter a name for the order'; return; }
+      orderDone = { no: 'A' + String(Math.floor(Math.random() * 900) + 100), time: $('#pTime').value || 'tomorrow, 12:30', name };
+      for (const k of Object.keys(bag)) delete bag[k];
+      save(); renderBag(); renderMenu();
+    }
+    else if (b.id === 'burger') { const ul = $('#navList'); ul.classList.toggle('open'); b.setAttribute('aria-expanded', ul.classList.contains('open')); }
+    else if (b.closest('#navList')) $('#navList').classList.remove('open');
+  });
+  $('#scrim').addEventListener('click', () => openBag(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') openBag(false); });
+
+  /* Hours */
+  const HOURS = [['Monday', 'Closed'], ['Tuesday', '12:00 – 22:00'], ['Wednesday', '12:00 – 22:00'], ['Thursday', '12:00 – 22:00'], ['Friday', '12:00 – 23:30'], ['Saturday', '11:00 – 23:30'], ['Sunday', '11:00 – 20:00']];
+  const dow = (new Date().getDay() + 6) % 7;
+  $('#hours').innerHTML = HOURS.map(([d, h], i) => `<tr class="${i === dow ? 'today' : ''}"><td>${d}${i === dow ? ' (today)' : ''}</td><td>${h}</td></tr>`).join('');
+  $('#todayHours').textContent = HOURS[dow][1];
+
+  /* Reservations */
+  const pad = n => String(n).padStart(2, '0');
+  const local = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const today = new Date(), maxD = new Date(); maxD.setDate(maxD.getDate() + 60);
+  const rDate = $('#rDate'); rDate.min = local(today); rDate.max = local(maxD);
+  const firstOpen = new Date(); if (firstOpen.getDay() === 1) firstOpen.setDate(firstOpen.getDate() + 1);
+  rDate.value = local(firstOpen);
+  let guests = 2, slot = '';
+  const ALL = ['12:00', '12:30', '13:00', '13:30', '14:00', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00'];
+  function renderSlots() {
+    const [y, m, d] = rDate.value.split('-').map(Number);
+    const day = new Date(y, m - 1, d);
+    if (!rDate.value || day.getDay() === 1) { $('#slots').innerHTML = `<span style="color:var(--muted)">${rDate.value ? 'We are closed on Mondays. Please choose another day.' : 'Choose a date to see times.'}</span>`; slot = ''; return; }
+    const isToday = rDate.value === local(today), nowMin = today.getHours() * 60 + today.getMinutes();
+    $('#slots').innerHTML = ALL.map((t, i) => {
+      const [h, mi] = t.split(':').map(Number);
+      const full = ((d * 7 + i * 3 + guests) % 5 === 0) || (isToday && h * 60 + mi < nowMin + 60);
+      if (full && slot === t) slot = '';
+      return `<button type="button" data-slot="${t}" aria-pressed="${slot === t}" ${full ? 'disabled aria-label="' + t + ', full"' : ''}>${t}</button>`;
+    }).join('');
+  }
+  $('#slots').addEventListener('click', e => { const b = e.target.closest('[data-slot]'); if (!b) return; slot = b.dataset.slot; renderSlots(); $('#slot-err').textContent = ''; });
+  rDate.addEventListener('change', renderSlots);
+  const setG = n => { guests = Math.max(1, Math.min(10, n)); $('#gOut').textContent = guests + (guests === 1 ? ' guest' : ' guests'); renderSlots(); };
+  $('#gMinus').onclick = () => setG(guests - 1); $('#gPlus').onclick = () => setG(guests + 1);
+  $('#resForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const checks = [
+      ['rDate', v => v >= rDate.min && v <= rDate.max || 'Choose a date within the next 60 days.'],
+      ['rName', v => v.trim().length > 1 || 'Enter the name for the booking.'],
+      ['rPhone', v => /^[+\d][\d\s-]{6,}$/.test(v.trim()) || 'Enter a phone number we can call.'],
+      ['rEmail', v => /^\S+@\S+\.\S+$/.test(v.trim()) || 'Enter an email like name@example.com.']
+    ];
+    let first = null;
+    for (const [id, test] of checks) { const el = $('#' + id), r = test(el.value), bad = r !== true; el.setAttribute('aria-invalid', bad); $('#' + id + '-err').textContent = bad ? r : ''; if (bad && !first) first = el; }
+    if (!slot) { $('#slot-err').textContent = 'Choose a time.'; first = first || $('#slots button:not(:disabled)'); }
+    if (first) { first.focus(); return; }
+    const [y, m, d] = rDate.value.split('-').map(Number);
+    const when = new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    $('#bookBox').innerHTML = `<div class="confirm" tabindex="-1" id="conf"><h3>See you soon, ${esc($('#rName').value.trim().split(' ')[0])}</h3>
+      <p>Your table request is noted. In a live site this would send a confirmation to ${esc($('#rEmail').value.trim())}.</p>
+      <dl><dt>When</dt><dd>${when} at ${slot}</dd><dt>Guests</dt><dd>${guests}</dd><dt>Name</dt><dd>${esc($('#rName').value.trim())}</dd>${$('#rNote').value.trim() ? `<dt>Notes</dt><dd>${esc($('#rNote').value.trim())}</dd>` : ''}</dl>
+      <p style="font-size:13px;color:var(--muted)">Demo only: nothing was sent.</p>
+      <button class="btn btn-ink" onclick="location.reload()">Make another booking</button></div>`;
+    $('#conf').focus();
+  });
+
+  renderMenu(); renderBag(); renderSlots();
+}
+</script>
+</body>
+</html>
