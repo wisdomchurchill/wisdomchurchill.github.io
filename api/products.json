@@ -1,0 +1,470 @@
+{
+ "categories": [
+  {
+   "id": "electronics",
+   "name": "Electronics"
+  },
+  {
+   "id": "computers",
+   "name": "Computers"
+  },
+  {
+   "id": "home",
+   "name": "Home & Kitchen"
+  },
+  {
+   "id": "fashion",
+   "name": "Fashion"
+  },
+  {
+   "id": "sports",
+   "name": "Sports & Outdoors"
+  },
+  {
+   "id": "books",
+   "name": "Books"
+  },
+  {
+   "id": "toys",
+   "name": "Toys & Games"
+  },
+  {
+   "id": "beauty",
+   "name": "Beauty"
+  }
+ ],
+ "products": [
+  {
+   "id": "p01",
+   "title": "Arc 300 wireless noise-cancelling headphones",
+   "brand": "Sonora",
+   "category": "electronics",
+   "price": 129.99,
+   "list_price": 179.99,
+   "rating": 4.6,
+   "review_count": 8421,
+   "stock": 3,
+   "fast_delivery": true
+  },
+  {
+   "id": "p02",
+   "title": "Pulse mini Bluetooth speaker, waterproof",
+   "brand": "Sonora",
+   "category": "electronics",
+   "price": 39.99,
+   "list_price": 54.99,
+   "rating": 4.4,
+   "review_count": 12650,
+   "stock": 12,
+   "fast_delivery": true
+  },
+  {
+   "id": "p03",
+   "title": "Nova 6 smartphone, 128 GB, unlocked",
+   "brand": "Kestrel",
+   "category": "electronics",
+   "price": 349,
+   "list_price": 399,
+   "rating": 4.3,
+   "review_count": 2210,
+   "stock": 40,
+   "fast_delivery": true
+  },
+  {
+   "id": "p04",
+   "title": "Tempo fitness watch with heart-rate tracking",
+   "brand": "Kestrel",
+   "category": "electronics",
+   "price": 89.5,
+   "list_price": 119,
+   "rating": 4.2,
+   "review_count": 5630,
+   "stock": 7,
+   "fast_delivery": true
+  },
+  {
+   "id": "p05",
+   "title": "Snapline mirrorless camera with 24 mm lens",
+   "brand": "Optica",
+   "category": "electronics",
+   "price": 649,
+   "list_price": 749,
+   "rating": 4.7,
+   "review_count": 980,
+   "stock": 25,
+   "fast_delivery": false
+  },
+  {
+   "id": "p06",
+   "title": "Halo over-ear studio headphones",
+   "brand": "Sonora",
+   "category": "electronics",
+   "price": 74,
+   "list_price": null,
+   "rating": 4.1,
+   "review_count": 1904,
+   "stock": 3,
+   "fast_delivery": false
+  },
+  {
+   "id": "p07",
+   "title": "Fieldbook 14 laptop, 16 GB RAM, 512 GB SSD",
+   "brand": "Lumen",
+   "category": "computers",
+   "price": 799,
+   "list_price": 949,
+   "rating": 4.5,
+   "review_count": 3120,
+   "stock": 12,
+   "fast_delivery": true
+  },
+  {
+   "id": "p08",
+   "title": "Quiet 75 mechanical keyboard, hot-swappable",
+   "brand": "Typeworks",
+   "category": "computers",
+   "price": 94.99,
+   "list_price": 109.99,
+   "rating": 4.8,
+   "review_count": 4402,
+   "stock": 40,
+   "fast_delivery": true
+  },
+  {
+   "id": "p09",
+   "title": "Fieldbook 13 Air, ultralight",
+   "brand": "Lumen",
+   "category": "computers",
+   "price": 649,
+   "list_price": null,
+   "rating": 4.4,
+   "review_count": 1288,
+   "stock": 7,
+   "fast_delivery": false
+  },
+  {
+   "id": "p10",
+   "title": "Rally wireless game controller",
+   "brand": "Typeworks",
+   "category": "computers",
+   "price": 49.99,
+   "list_price": 59.99,
+   "rating": 4.5,
+   "review_count": 7012,
+   "stock": 25,
+   "fast_delivery": true
+  },
+  {
+   "id": "p11",
+   "title": "Brewday ceramic mug, 350 ml",
+   "brand": "Kiln & Co",
+   "category": "home",
+   "price": 18.99,
+   "list_price": 24,
+   "rating": 4.7,
+   "review_count": 2380,
+   "stock": 3,
+   "fast_delivery": true
+  },
+  {
+   "id": "p12",
+   "title": "Rapid boil electric kettle, 1.7 L",
+   "brand": "Hearth",
+   "category": "home",
+   "price": 34.5,
+   "list_price": 42,
+   "rating": 4.5,
+   "review_count": 6110,
+   "stock": 12,
+   "fast_delivery": true
+  },
+  {
+   "id": "p13",
+   "title": "Dune bedside lamp with warm dimming",
+   "brand": "Hearth",
+   "category": "home",
+   "price": 42,
+   "list_price": null,
+   "rating": 4.3,
+   "review_count": 911,
+   "stock": 40,
+   "fast_delivery": false
+  },
+  {
+   "id": "p14",
+   "title": "Loft lounge chair, oak legs",
+   "brand": "Norrland",
+   "category": "home",
+   "price": 219,
+   "list_price": 279,
+   "rating": 4.6,
+   "review_count": 640,
+   "stock": 7,
+   "fast_delivery": false
+  },
+  {
+   "id": "p15",
+   "title": "Snake plant in matte pot, 40 cm",
+   "brand": "Greenroom",
+   "category": "home",
+   "price": 27,
+   "list_price": null,
+   "rating": 4.4,
+   "review_count": 1530,
+   "stock": 25,
+   "fast_delivery": true
+  },
+  {
+   "id": "p16",
+   "title": "Everyday insulated bottle, 750 ml",
+   "brand": "Hearth",
+   "category": "home",
+   "price": 22,
+   "list_price": 29,
+   "rating": 4.8,
+   "review_count": 18304,
+   "stock": 3,
+   "fast_delivery": true
+  },
+  {
+   "id": "p17",
+   "title": "Stride runner sneakers",
+   "brand": "Pace",
+   "category": "fashion",
+   "price": 84,
+   "list_price": 110,
+   "rating": 4.4,
+   "review_count": 3950,
+   "stock": 12,
+   "fast_delivery": true
+  },
+  {
+   "id": "p18",
+   "title": "Cotton crew-neck tee, relaxed fit",
+   "brand": "Common Thread",
+   "category": "fashion",
+   "price": 16,
+   "list_price": null,
+   "rating": 4.3,
+   "review_count": 9020,
+   "stock": 40,
+   "fast_delivery": true
+  },
+  {
+   "id": "p19",
+   "title": "Sol polarised sunglasses",
+   "brand": "Pace",
+   "category": "fashion",
+   "price": 29.99,
+   "list_price": 45,
+   "rating": 4.2,
+   "review_count": 2210,
+   "stock": 7,
+   "fast_delivery": true
+  },
+  {
+   "id": "p20",
+   "title": "Commuter backpack, 24 L, water-resistant",
+   "brand": "Common Thread",
+   "category": "fashion",
+   "price": 59,
+   "list_price": 75,
+   "rating": 4.7,
+   "review_count": 5240,
+   "stock": 25,
+   "fast_delivery": true
+  },
+  {
+   "id": "p21",
+   "title": "Trail runner sneakers, all-terrain grip",
+   "brand": "Pace",
+   "category": "fashion",
+   "price": 96,
+   "list_price": null,
+   "rating": 4.5,
+   "review_count": 1180,
+   "stock": 3,
+   "fast_delivery": false
+  },
+  {
+   "id": "p22",
+   "title": "Adjustable dumbbells, pair, 2-12 kg",
+   "brand": "Ironleaf",
+   "category": "sports",
+   "price": 119,
+   "list_price": 149,
+   "rating": 4.6,
+   "review_count": 2702,
+   "stock": 12,
+   "fast_delivery": true
+  },
+  {
+   "id": "p23",
+   "title": "Match-grade football, size 5",
+   "brand": "Ironleaf",
+   "category": "sports",
+   "price": 24.99,
+   "list_price": null,
+   "rating": 4.5,
+   "review_count": 4300,
+   "stock": 40,
+   "fast_delivery": true
+  },
+  {
+   "id": "p24",
+   "title": "Ridge 2-person camping tent",
+   "brand": "Northpeak",
+   "category": "sports",
+   "price": 139,
+   "list_price": 169,
+   "rating": 4.4,
+   "review_count": 860,
+   "stock": 7,
+   "fast_delivery": false
+  },
+  {
+   "id": "p25",
+   "title": "Trailhead hydration pack, 12 L",
+   "brand": "Northpeak",
+   "category": "sports",
+   "price": 48,
+   "list_price": 60,
+   "rating": 4.3,
+   "review_count": 702,
+   "stock": 25,
+   "fast_delivery": true
+  },
+  {
+   "id": "p26",
+   "title": "The Quiet Engineer: notes on building software",
+   "brand": "Westbrook Press",
+   "category": "books",
+   "price": 21.99,
+   "list_price": 28,
+   "rating": 4.8,
+   "review_count": 3302,
+   "stock": 3,
+   "fast_delivery": true
+  },
+  {
+   "id": "p27",
+   "title": "Salt and Smoke: a West African cookbook",
+   "brand": "Westbrook Press",
+   "category": "books",
+   "price": 32,
+   "list_price": null,
+   "rating": 4.9,
+   "review_count": 1820,
+   "stock": 12,
+   "fast_delivery": true
+  },
+  {
+   "id": "p28",
+   "title": "Small Gardens, Big Harvests",
+   "brand": "Fernleaf Books",
+   "category": "books",
+   "price": 18.5,
+   "list_price": 22,
+   "rating": 4.6,
+   "review_count": 940,
+   "stock": 40,
+   "fast_delivery": false
+  },
+  {
+   "id": "p29",
+   "title": "The Long Coast: a novel",
+   "brand": "Fernleaf Books",
+   "category": "books",
+   "price": 14.99,
+   "list_price": null,
+   "rating": 4.4,
+   "review_count": 5120,
+   "stock": 7,
+   "fast_delivery": true
+  },
+  {
+   "id": "p30",
+   "title": "Wooden building blocks, 60 pieces",
+   "brand": "Playforge",
+   "category": "toys",
+   "price": 34.99,
+   "list_price": 44.99,
+   "rating": 4.8,
+   "review_count": 6730,
+   "stock": 25,
+   "fast_delivery": true
+  },
+  {
+   "id": "p31",
+   "title": "Clear purple game controller, wired",
+   "brand": "Playforge",
+   "category": "toys",
+   "price": 22,
+   "list_price": null,
+   "rating": 4.1,
+   "review_count": 1340,
+   "stock": 3,
+   "fast_delivery": false
+  },
+  {
+   "id": "p32",
+   "title": "Training football set, 3 balls",
+   "brand": "Playforge",
+   "category": "toys",
+   "price": 15.5,
+   "list_price": 19,
+   "rating": 4.5,
+   "review_count": 2280,
+   "stock": 12,
+   "fast_delivery": true
+  },
+  {
+   "id": "p33",
+   "title": "Amber and cedar eau de parfum, 50 ml",
+   "brand": "Maison Lio",
+   "category": "beauty",
+   "price": 58,
+   "list_price": 72,
+   "rating": 4.5,
+   "review_count": 1610,
+   "stock": 40,
+   "fast_delivery": true
+  },
+  {
+   "id": "p34",
+   "title": "Fresh linen eau de toilette, 30 ml",
+   "brand": "Maison Lio",
+   "category": "beauty",
+   "price": 34,
+   "list_price": null,
+   "rating": 4.2,
+   "review_count": 860,
+   "stock": 7,
+   "fast_delivery": false
+  },
+  {
+   "id": "p35",
+   "title": "Shea body butter, unscented, 200 ml",
+   "brand": "Karite Lab",
+   "category": "beauty",
+   "price": 12.5,
+   "list_price": 16,
+   "rating": 4.7,
+   "review_count": 4720,
+   "stock": 25,
+   "fast_delivery": true
+  },
+  {
+   "id": "p36",
+   "title": "Amber serum bottles, travel set",
+   "brand": "Karite Lab",
+   "category": "beauty",
+   "price": 19,
+   "list_price": null,
+   "rating": 4.3,
+   "review_count": 590,
+   "stock": 3,
+   "fast_delivery": false
+  }
+ ]
+}
