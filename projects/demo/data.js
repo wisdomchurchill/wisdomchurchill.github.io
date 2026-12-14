@@ -1,0 +1,197 @@
+/* Demo template catalogue. Every template, business and person here is invented for this portfolio project. */
+window.CATEGORIES = ['Automotive', 'Business', 'Event', 'Health & Beauty', 'Home Services', 'Hosting', 'Personal', 'Portfolio', 'Real Estate', 'Restaurant & Cafe', 'Technology', 'Tour & Travel', 'Transportation', 'Others'];
+
+window.TEMPLATES = [
+  {
+    id: 't11', name: 'Voltix', cat: 'Technology', price: 29, sales: 1840, rating: 4.9, released: '2026-12-08', layout: 'split',
+    font: ['Sora', 'Inter'], pal: { bg: '#0B1020', ink: '#E8ECFF', accent: '#6C8CFF', soft: '#151C36', dark: true },
+    tagline: 'SaaS and software product landing page',
+    nav: ['Product', 'Pricing', 'Customers', 'Docs'],
+    hero: ['Ship features your users notice', 'Voltix gives product teams one place to plan, build and launch. Fewer meetings, faster releases.', 'Start free trial'],
+    services: ['Why teams switch', [['Plan in minutes', 'Turn ideas into scoped tasks with templates your team already understands.'], ['Release with confidence', 'Staged rollouts and instant rollbacks keep every launch calm.'], ['See what matters', 'Live dashboards show adoption the day a feature ships.']]],
+    cards: ['Plans for every team', [['Starter', 'Up to 5 people', '$0'], ['Growth', 'Unlimited projects', '$24/mo'], ['Scale', 'SSO and audit logs', '$59/mo']]],
+    stats: [['3,200+', 'teams'], ['42%', 'faster releases'], ['99.98%', 'uptime']],
+    cta: ['Try Voltix free for 14 days', 'Create account'],
+    feats: ['Dark and light versions', 'Pricing table with monthly and yearly toggle', 'Feature grid and live stats', 'Fully responsive, 8 sections']
+  },
+  {
+    id: 't09', name: 'Keystone', cat: 'Real Estate', price: 24, sales: 1310, rating: 4.8, released: '2026-12-02', layout: 'overlay',
+    font: ['Playfair Display', 'Manrope'], pal: { bg: '#FBF9F6', ink: '#1E2A26', accent: '#B0803B', soft: '#EFE9DF' },
+    tagline: 'Real estate agency and property listings',
+    nav: ['Buy', 'Rent', 'Sell', 'Agents'],
+    hero: ['Find the home that fits your life', 'Hand-picked houses and apartments, with agents who know every street.', 'Browse listings'],
+    services: ['How we help', [['Buy with an expert', 'A dedicated agent from first viewing to the keys in your hand.'], ['Rent without stress', 'Verified listings, clear contracts and fast replies.'], ['Sell for more', 'Professional photos and pricing backed by local data.']]],
+    cards: ['Featured properties', [['Palm Ridge Villa', '4 bed · 3 bath · pool', '$480,000'], ['Garden Loft', '2 bed · city views', '$1,900/mo'], ['Harbour Kitchen House', '3 bed · open plan', '$362,000']]],
+    stats: [['1,250', 'homes sold'], ['18', 'years local'], ['4.9', 'average review']],
+    cta: ['Book a free valuation', 'Talk to an agent'],
+    feats: ['Property cards with price and specs', 'Search bar for location and budget', 'Agent profiles and valuation form', 'Responsive, 9 sections']
+  },
+  {
+    id: 't10', name: 'Pepper & Pine', cat: 'Restaurant & Cafe', price: 19, sales: 2210, rating: 4.8, released: '2026-11-26', layout: 'overlay',
+    font: ['Fraunces', 'Work Sans'], pal: { bg: '#FFF8F1', ink: '#2B1A12', accent: '#D2552B', soft: '#F6E6D7' },
+    tagline: 'Restaurant with menu, bookings and events',
+    nav: ['Menu', 'Book', 'Events', 'Visit'],
+    hero: ['Seasonal plates, slow evenings', 'A neighbourhood dining room cooking over open fire, with a wine list worth staying for.', 'Book a table'],
+    services: ['Our kitchen', [['Fire-cooked', 'Everything from the grill is cooked over hardwood charcoal.'], ['Local first', 'Produce from farms within a two-hour drive.'], ['Private dining', 'A room for 16 guests with its own set menu.']]],
+    cards: ['Tonight', [['Chef\'s table', 'Seven courses', '$85'], ['Terrace by the water', 'Seasonal à la carte', 'From $24'], ['Sunday long lunch', 'Sharing plates', '$45']]],
+    stats: [['120', 'seats'], ['7', 'nights a week'], ['2', 'terraces']],
+    cta: ['Reserve your table tonight', 'Book now'],
+    feats: ['Menu section with prices', 'Booking call to action', 'Gallery and events', 'Responsive, 7 sections']
+  },
+  {
+    id: 't12', name: 'Wanderly', cat: 'Tour & Travel', price: 22, sales: 1695, rating: 4.7, released: '2026-11-18', layout: 'center',
+    font: ['Outfit', 'Outfit'], pal: { bg: '#F2FBFB', ink: '#0E2D33', accent: '#0FA3A3', soft: '#D9F1F0' },
+    tagline: 'Tour operator and holiday packages',
+    nav: ['Destinations', 'Tours', 'Deals', 'About'],
+    hero: ['Your next trip starts here', 'Small-group tours to beaches, islands and old towns, planned by people who have been.', 'Explore tours'],
+    services: ['Travel the easy way', [['Everything arranged', 'Flights, stays and transfers in one booking.'], ['Small groups', 'Never more than 14 travellers per trip.'], ['Flexible dates', 'Change your dates up to 30 days before you go.']]],
+    cards: ['Popular tours', [['Island hopping', '8 days · 4 islands', '$1,290'], ['Hidden coves', '6 days · sailing', '$980'], ['Coral coast', '10 days · diving', '$1,640']]],
+    stats: [['64', 'destinations'], ['12k', 'happy travellers'], ['4.8', 'trip rating']],
+    cta: ['Get trip ideas in your inbox', 'Subscribe'],
+    feats: ['Tour cards with duration and price', 'Destination search', 'Newsletter sign-up', 'Responsive, 8 sections']
+  },
+  {
+    id: 't01', name: 'Motorline', cat: 'Automotive', price: 24, sales: 980, rating: 4.6, released: '2026-11-10', layout: 'split',
+    font: ['Archivo', 'Archivo'], pal: { bg: '#111316', ink: '#F2F3F5', accent: '#E63946', soft: '#1C1F24', dark: true },
+    tagline: 'Car dealership and vehicle showroom',
+    nav: ['New cars', 'Used', 'Finance', 'Service'],
+    hero: ['Drive away in your next car', 'New and certified used cars, honest prices and finance approved in a day.', 'View inventory'],
+    services: ['Why buy with us', [['Certified used', '150-point checks and a 12-month warranty.'], ['Finance in a day', 'Clear rates from trusted lenders.'], ['Service centre', 'Book online and get a courtesy car.']]],
+    cards: ['In the showroom', [['Grand tourer', '2026 · 4,200 km', '$58,900'], ['City coupé', '2025 · automatic', '$32,400'], ['Weekend roadster', '2024 · hybrid', '$41,750']]],
+    stats: [['600+', 'cars in stock'], ['24h', 'finance decisions'], ['12 mo', 'warranty']],
+    cta: ['Book a test drive', 'Choose a time'],
+    feats: ['Vehicle listing cards', 'Finance calculator block', 'Test drive booking', 'Dark design, responsive']
+  },
+  {
+    id: 't04', name: 'Glow Studio', cat: 'Health & Beauty', price: 19, sales: 1420, rating: 4.8, released: '2026-11-03', layout: 'split',
+    font: ['Cormorant Garamond', 'Nunito Sans'], pal: { bg: '#FBF6F3', ink: '#3A2B2B', accent: '#B5838D', soft: '#F2E6E1' },
+    tagline: 'Spa, massage and wellness studio',
+    nav: ['Treatments', 'Packages', 'Team', 'Book'],
+    hero: ['Rest is part of the routine', 'Massage, facials and quiet rooms designed for an hour away from everything.', 'Book a treatment'],
+    services: ['Treatments', [['Hot stone massage', '75 minutes of deep, warming relief.'], ['Aromatherapy', 'Blended oils chosen for how you want to feel.'], ['Facial rituals', 'Gentle care for every skin type.']]],
+    cards: ['Packages', [['Unwind', 'Massage and steam', '$95'], ['Restore', 'Massage, facial, tea', '$140'], ['Day retreat', 'Four hours, lunch included', '$260']]],
+    stats: [['9', 'therapists'], ['14', 'treatments'], ['5', 'quiet rooms']],
+    cta: ['Give the gift of calm', 'Buy a voucher'],
+    feats: ['Treatment and package lists', 'Online booking block', 'Gift voucher section', 'Responsive, 7 sections']
+  },
+  {
+    id: 't02', name: 'Northwind', cat: 'Business', price: 21, sales: 2570, rating: 4.7, released: '2026-10-27', layout: 'split',
+    font: ['IBM Plex Sans', 'IBM Plex Sans'], pal: { bg: '#FFFFFF', ink: '#14213D', accent: '#2563EB', soft: '#EEF3FF' },
+    tagline: 'Consulting firm and corporate website',
+    nav: ['Services', 'Industries', 'Insights', 'Contact'],
+    hero: ['Clear strategy, measurable results', 'Northwind helps growing companies fix operations, enter new markets and lead change.', 'Talk to us'],
+    services: ['What we do', [['Strategy', 'Plans your team can act on next Monday.'], ['Operations', 'Faster processes and lower costs.'], ['Leadership', 'Coaching for managers in fast-growing teams.']]],
+    cards: ['Recent work', [['Retail expansion', 'Three new markets in 9 months', 'Case study'], ['Supply chain reset', '18% lower costs', 'Case study'], ['Team redesign', '2x faster decisions', 'Case study']]],
+    stats: [['180', 'clients'], ['11', 'countries'], ['22%', 'average cost saving']],
+    cta: ['Book a 30-minute call', 'Choose a time'],
+    feats: ['Services and case studies', 'Team and insights sections', 'Contact form', 'Responsive, 9 sections']
+  },
+  {
+    id: 't03', name: 'Gather', cat: 'Event', price: 21, sales: 1130, rating: 4.7, released: '2026-10-20', layout: 'overlay',
+    font: ['Space Grotesk', 'Space Grotesk'], pal: { bg: '#0F0E17', ink: '#FFFFFE', accent: '#FF8906', soft: '#1E1C2B', dark: true },
+    tagline: 'Conference and event website',
+    nav: ['Speakers', 'Schedule', 'Venue', 'Tickets'],
+    hero: ['Two days of ideas worth acting on', 'Talks, workshops and hallway conversations with 1,500 builders. 14–15 May.', 'Get tickets'],
+    services: ['What to expect', [['40 speakers', 'Practitioners sharing what actually worked.'], ['Hands-on workshops', 'Small rooms, real projects, take-home code.'], ['After hours', 'Dinners and meetups across the city.']]],
+    cards: ['Tickets', [['Standard', 'Both days', '$299'], ['Workshop pass', 'Talks + 2 workshops', '$449'], ['Team of five', 'Save 20%', '$1,199']]],
+    stats: [['1,500', 'attendees'], ['40', 'talks'], ['12', 'workshops']],
+    cta: ['Early-bird prices end Friday', 'Buy tickets'],
+    feats: ['Countdown and schedule', 'Speaker grid and ticket tiers', 'Venue section', 'Dark design, responsive']
+  },
+  {
+    id: 't05', name: 'FixRight', cat: 'Home Services', price: 17, sales: 1760, rating: 4.6, released: '2026-10-12', layout: 'split',
+    font: ['Barlow', 'Barlow'], pal: { bg: '#FFFFFF', ink: '#102A43', accent: '#F59E0B', soft: '#FFF7E6' },
+    tagline: 'Plumbing, repairs and home services',
+    nav: ['Services', 'Pricing', 'Areas', 'Reviews'],
+    hero: ['Leaks fixed today, not next week', 'Licensed plumbers on call seven days a week, with fixed prices before we start.', 'Book a plumber'],
+    services: ['Services', [['Emergency repairs', 'Burst pipes and leaks, day or night.'], ['Water heaters', 'Repairs and installs with same-day fitting.'], ['Bathrooms', 'Taps, showers and full refits.']]],
+    cards: ['Fixed prices', [['Call-out', 'First 30 minutes', '$49'], ['Tap or valve', 'Parts included', '$85'], ['Water heater', 'Supply and fit', 'From $690']]],
+    stats: [['60 min', 'average arrival'], ['7 days', 'a week'], ['2 yr', 'workmanship guarantee']],
+    cta: ['Need help right now?', 'Call us'],
+    feats: ['Service list and price table', 'Coverage areas', 'Quote request form', 'Responsive, 8 sections']
+  },
+  {
+    id: 't06', name: 'Cloudnest', cat: 'Hosting', price: 26, sales: 890, rating: 4.7, released: '2026-10-05', layout: 'center',
+    font: ['Lexend', 'Lexend'], pal: { bg: '#F5F7FB', ink: '#101828', accent: '#12B76A', soft: '#E7F8EF' },
+    tagline: 'Web hosting and cloud servers',
+    nav: ['Hosting', 'Servers', 'Domains', 'Support'],
+    hero: ['Fast hosting that stays up', 'SSD servers in six regions, free SSL and support that answers in minutes.', 'See plans'],
+    services: ['Built for speed', [['NVMe storage', 'Pages load in under a second.'], ['Daily backups', 'Restore any day from the last 30.'], ['Real support', 'Engineers on chat around the clock.']]],
+    cards: ['Hosting plans', [['Basic', '1 website · 20 GB', '$3.99/mo'], ['Pro', '10 websites · 100 GB', '$7.99/mo'], ['Cloud', 'Dedicated resources', '$24/mo']]],
+    stats: [['99.99%', 'uptime'], ['6', 'regions'], ['3 min', 'support reply']],
+    cta: ['Move your site for free', 'Start migration'],
+    feats: ['Plan comparison cards', 'Domain search bar', 'Feature and uptime stats', 'Responsive, 8 sections']
+  },
+  {
+    id: 't07', name: 'Ada Mensah', cat: 'Personal', price: 12, sales: 2930, rating: 4.9, released: '2026-09-28', layout: 'split',
+    font: ['DM Serif Display', 'DM Sans'], pal: { bg: '#FFFDF8', ink: '#1F1F1F', accent: '#E07A5F', soft: '#F6EFE4' },
+    tagline: 'Personal resume and CV site',
+    nav: ['About', 'Experience', 'Work', 'Contact'],
+    hero: ['Product designer who loves hard problems', 'Eight years designing banking and health apps used by millions. Based in Accra, working worldwide.', 'Download CV'],
+    services: ['What I do', [['Product design', 'From research to shipped interface.'], ['Design systems', 'Components teams actually reuse.'], ['Workshops', 'Helping teams agree on what to build.']]],
+    cards: ['Selected work', [['Mobile banking app', 'Lead designer', '2025'], ['Clinic booking', 'Research and UI', '2024'], ['Design system', 'Founding designer', '2023']]],
+    stats: [['8', 'years'], ['30+', 'products'], ['4', 'countries']],
+    cta: ['Open to new projects', 'Say hello'],
+    feats: ['About, experience and work sections', 'Downloadable CV button', 'Contact block', 'Responsive, 6 sections']
+  },
+  {
+    id: 't08', name: 'Frame', cat: 'Portfolio', price: 16, sales: 1505, rating: 4.8, released: '2026-09-20', layout: 'overlay', gallery: 3,
+    font: ['Syne', 'Inter'], pal: { bg: '#FFFFFF', ink: '#121212', accent: '#121212', soft: '#F2F2F2' },
+    tagline: 'Photography portfolio with galleries',
+    nav: ['Work', 'Series', 'About', 'Contact'],
+    hero: ['Landscapes from the edge of the map', 'Photographs from coastlines, mountains and the light just before it goes.', 'View work'],
+    services: ['Services', [['Prints', 'Archival prints in three sizes.'], ['Commissions', 'Location shoots for brands and books.'], ['Licensing', 'Images for editorial and advertising.']]],
+    cards: ['Latest series', [['Still water', '14 photographs', '2026'], ['Red hills', '9 photographs', '2025'], ['Falls', '11 photographs', '2025']]],
+    stats: [['48', 'countries'], ['12', 'exhibitions'], ['6', 'books']],
+    cta: ['Prints and commissions', 'Get in touch'],
+    feats: ['Full-width image gallery', 'Series pages', 'Minimal black and white design', 'Responsive, 6 sections']
+  },
+  {
+    id: 't13', name: 'Swiftline', cat: 'Transportation', price: 23, sales: 760, rating: 4.6, released: '2026-09-12', layout: 'overlay',
+    font: ['Rubik', 'Rubik'], pal: { bg: '#FFFFFF', ink: '#0B1F33', accent: '#E85D04', soft: '#FFF1E8' },
+    tagline: 'Logistics, freight and delivery company',
+    nav: ['Services', 'Track', 'Network', 'Quote'],
+    hero: ['Freight that arrives when you planned', 'Road freight, warehousing and last-mile delivery across West Africa.', 'Get a quote'],
+    services: ['What we move', [['Full truckload', 'Dedicated trucks for big shipments.'], ['Shared loads', 'Pay only for the space you use.'], ['Warehousing', 'Storage with live stock levels.']]],
+    cards: ['Fleet', [['Long haul', '40 ft trailers', '120 trucks'], ['Regional', 'Box trucks', '85 trucks'], ['City', 'Vans and bikes', '210 vehicles']]],
+    stats: [['98.6%', 'on-time'], ['14', 'depots'], ['24/7', 'tracking']],
+    cta: ['Track a shipment', 'Enter tracking number'],
+    feats: ['Shipment tracking block', 'Quote request form', 'Fleet and network sections', 'Responsive, 8 sections']
+  },
+  {
+    id: 't15', name: 'Ledger', cat: 'Business', price: 25, sales: 640, rating: 4.7, released: '2026-09-02', layout: 'center',
+    font: ['Manrope', 'Manrope'], pal: { bg: '#F7F8F4', ink: '#17211B', accent: '#2F6F4E', soft: '#E6EEE6' },
+    tagline: 'Accounting and financial advisory firm',
+    nav: ['Services', 'Industries', 'Team', 'Contact'],
+    hero: ['Numbers you can make decisions with', 'Bookkeeping, tax and advisory for small businesses that want to grow carefully.', 'Book a consultation'],
+    services: ['Services', [['Bookkeeping', 'Monthly books done and reconciled.'], ['Tax returns', 'Filed on time, every time.'], ['Advisory', 'Cash-flow planning and fundraising support.']]],
+    cards: ['Monthly plans', [['Essentials', 'Bookkeeping only', '$190'], ['Growth', 'Books + tax', '$340'], ['Partner', 'Books, tax, advisory', '$620']]],
+    stats: [['420', 'businesses'], ['15', 'accountants'], ['0', 'missed deadlines']],
+    cta: ['Free 20-minute health check', 'Book now'],
+    feats: ['Service and plan sections', 'Team grid', 'Consultation booking', 'Responsive, 8 sections']
+  },
+  {
+    id: 't16', name: 'Roast', cat: 'Restaurant & Cafe', price: 15, sales: 1980, rating: 4.8, released: '2026-08-25', layout: 'split',
+    font: ['Bitter', 'Karla'], pal: { bg: '#F7F1EA', ink: '#2A1C14', accent: '#7A4A2C', soft: '#EADBCB' },
+    tagline: 'Coffee shop and bakery',
+    nav: ['Menu', 'Beans', 'Shop', 'Find us'],
+    hero: ['Coffee roasted down the road', 'Small-batch beans, fresh bakes every morning and a garden to sit in.', 'See the menu'],
+    services: ['Every day', [['Roasted weekly', 'Beans never older than seven days.'], ['Baked at 6 am', 'Croissants, loaves and cakes.'], ['Garden seating', 'Thirty seats under the plants.']]],
+    cards: ['Favourites', [['Flat white', 'Double shot', '$3.80'], ['Pour-over', 'Rotating single origin', '$4.50'], ['House blend, 250 g', 'Whole bean', '$12']]],
+    stats: [['6', 'single origins'], ['7am', 'opening time'], ['30', 'garden seats']],
+    cta: ['Coffee delivered every month', 'Subscribe'],
+    feats: ['Menu and shop sections', 'Subscription block', 'Location and hours', 'Responsive, 7 sections']
+  },
+  {
+    id: 't14', name: 'Kidspace', cat: 'Others', price: 18, sales: 870, rating: 4.7, released: '2026-08-15', layout: 'center',
+    font: ['Baloo 2', 'Nunito'], pal: { bg: '#FFFBEF', ink: '#2D2A6E', accent: '#FF6B6B', soft: '#FFF0C2' },
+    tagline: 'Nursery, school and learning centre',
+    nav: ['Programs', 'Our day', 'Teachers', 'Visit'],
+    hero: ['A bright place to learn and play', 'Nursery and early years classes for ages 1 to 6, with small groups and caring teachers.', 'Book a visit'],
+    services: ['Programs', [['Toddlers', 'Ages 1–2, play-based learning.'], ['Preschool', 'Ages 3–4, early reading and numbers.'], ['Reception', 'Ages 5–6, ready for school.']]],
+    cards: ['Inside Kidspace', [['Classrooms', 'Light and calm', '6 rooms'], ['Story time', 'Every afternoon', 'Daily'], ['Learning together', 'Small groups', '1:6 ratio']]],
+    stats: [['1:6', 'teacher ratio'], ['120', 'children'], ['15', 'years']],
+    cta: ['Come and see us', 'Book a visit'],
+    feats: ['Program cards', 'Daily schedule', 'Visit booking form', 'Playful, responsive design']
+  }
+];

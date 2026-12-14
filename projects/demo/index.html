@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo — website templates</title>
+<meta name="claude:search" content="Demo is a portfolio project: a store for website templates. Browse 16 templates across 14 categories, search and sort, open a template page with a live preview in desktop, tablet and phone frames, add licences to a cart and go through a demo checkout with no payment. White and ink design with a coral accent.">
+<meta name="description" content="Demo is a portfolio demo of a website template store: categories, search, live previews, cart and a demo checkout. Not a real store.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo-note">Portfolio demo. Demo is not a real store: nothing is charged and no payment details are collected.</div>
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="Demo home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Demo</a>
+    <nav class="links" aria-label="Main">
+      <a href="#home">Templates</a>
+      <div class="dd"><button class="dd-btn" id="catBtn" aria-expanded="false" aria-controls="catMenu">Categories
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <div class="dd-menu" id="catMenu" hidden></div></div>
+      <a href="#new">New releases</a>
+    </nav>
+    <form class="search" id="searchForm" role="search">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search templates" aria-label="Search templates" autocomplete="off">
+    </form>
+    <a class="cart-btn" href="#cart" aria-label="Cart">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <b id="cartCount">0</b>
+    </a>
+  </div>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<footer class="foot" id="foot">
+  <div class="wrap foot-in">
+    <div><a class="logo" href="#home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Demo</a>
+      <p>Website templates that look finished on day one.</p></div>
+    <div><h4>Browse</h4><a href="#home">All templates</a><a href="#new">New releases</a><a href="#cart">Your cart</a></div>
+    <div><h4>Help</h4><a href="#licences">Licences</a><a href="#home">Updates and support</a></div>
+  </div>
+  <p class="wrap fine">Demo is a front-end portfolio project. Templates, businesses and people shown are invented. Photos from Unsplash.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
