@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wisdom Churchill — Front-end developer</title>
 <meta name="claude:search" content="Personal portfolio of a front-end developer who is growing into back-end work. Shows four working projects inside live browser windows: an online store, a restaurant site, a Python API and a drag-and-drop task board, plus skills and contact details. Bold cobalt blue and white with sunflower yellow accents.">
-<meta name="description" content="Wisdom Churchill, front-end developer based in Ghana. Portfolio: an online store, a restaurant website, a Flask API and a task board, all working live in the page.">
+<meta name="description" content="Wisdom Churchill, front-end developer based in Ghana. Portfolio: a template marketplace, an online store, a restaurant website, a Flask API and a task board, all working live in the page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -98,10 +98,10 @@ button { font: inherit; cursor: pointer; }
         <div class="ctas"><a class="btn btn-sun" href="#work">See my work</a><a class="btn btn-line" href="#contact">Get in touch</a></div></div>
     </div>
     <div class="desk">
-      <a class="label l1" href="#bazaarly">Bazaarly, online store</a><a class="label l2" href="#asanka">Asanka, restaurant</a><a class="label l3" href="#taskboard">Taskboard</a>
+      <a class="label l1" href="#demo">Demo, template store</a><a class="label l2" href="#asanka">Asanka, restaurant</a><a class="label l3" href="#bazaarly">Bazaarly, online store</a>
       <div class="win w2"><div class="win-bar"><i></i><i></i><i></i><span class="url">asanka</span></div><div class="view" data-src="projects/asanka/index.html" data-eager></div></div>
-      <div class="win w3"><div class="win-bar"><i></i><i></i><i></i><span class="url">taskboard</span></div><div class="view" data-src="projects/taskboard/index.html" data-eager></div></div>
-      <div class="win w1"><div class="win-bar"><i></i><i></i><i></i><span class="url">bazaarly / home</span></div><div class="view" data-src="projects/bazaarly/index.html" data-eager></div></div>
+      <div class="win w3"><div class="win-bar"><i></i><i></i><i></i><span class="url">bazaarly</span></div><div class="view" data-src="projects/bazaarly/index.html" data-eager></div></div>
+      <div class="win w1"><div class="win-bar"><i></i><i></i><i></i><span class="url">demo / templates</span></div><div class="view" data-src="projects/demo/index.html" data-eager></div></div>
     </div>
   </div>
 </header>
@@ -153,7 +153,25 @@ button { font: inherit; cursor: pointer; }
   <div class="wrap">
     <div class="sec-head"><h2>Selected work</h2><p>Rebuilds of real-world products under new names, plus the back end behind them. Hover a window and try it right here, or open it full screen.</p></div>
 
-    <article class="proj" id="bazaarly">
+    <article class="proj" id="demo">
+      <div class="stage"><div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="url">demo / templates</span></div><div class="view" data-src="projects/demo/index.html"></div><button class="try" data-try><span>Try it here</span></button></div></div>
+      <div>
+        <h3>Demo</h3>
+        <p class="kind">A marketplace for website templates</p>
+        <p>A store where businesses pick a ready-made website. It has 16 templates in 14 categories, and every one is a real page you can open and scroll, built from a single preview engine I wrote.</p>
+        <ul>
+          <li>Category filters, search and five ways to sort</li>
+          <li>Template pages with a live preview in desktop, tablet and phone frames</li>
+          <li>Full-screen preview mode with a template switcher</li>
+          <li>Regular and extended licences, a cart and a demo checkout</li>
+          <li>One data file drives every template's colours, fonts, layout and content</li>
+        </ul>
+        <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>iframes</span><span>localStorage</span></div>
+        <div class="links"><a class="btn btn-ink" href="projects/demo/index.html" target="_blank" rel="noopener">Open live demo</a></div>
+      </div>
+    </article>
+
+    <article class="proj flip" id="bazaarly">
       <div class="stage"><div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="url">bazaarly / home</span></div><div class="view" data-src="projects/bazaarly/index.html"></div><button class="try" data-try><span>Try it here</span></button></div></div>
       <div>
         <h3>Bazaarly</h3>
@@ -171,7 +189,7 @@ button { font: inherit; cursor: pointer; }
       </div>
     </article>
 
-    <article class="proj flip" id="asanka">
+    <article class="proj" id="asanka">
       <div class="stage"><div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="url">asanka / menu</span></div><div class="view" data-src="projects/asanka/index.html"></div><button class="try" data-try><span>Try it here</span></button></div></div>
       <div>
         <h3>Asanka</h3>
@@ -188,7 +206,7 @@ button { font: inherit; cursor: pointer; }
       </div>
     </article>
 
-    <article class="proj" id="api">
+    <article class="proj flip" id="api">
       <div class="stage"><div class="term" role="region" aria-label="API explorer">
         <div class="win-bar"><i></i><i></i><i></i><span class="url">localhost:5000</span></div>
         <div class="eps" id="eps"></div>
@@ -210,7 +228,7 @@ button { font: inherit; cursor: pointer; }
       </div>
     </article>
 
-    <article class="proj flip" id="taskboard">
+    <article class="proj" id="taskboard">
       <div class="stage"><div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="url">taskboard</span></div><div class="view" data-src="projects/taskboard/index.html"></div><button class="try" data-try><span>Try it here</span></button></div></div>
       <div>
         <h3>Taskboard</h3>

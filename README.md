@@ -5,6 +5,7 @@ My developer portfolio and the projects it shows. Everything runs as static file
 | Folder | What it is |
 |---|---|
 | `index.html` | The portfolio itself |
+| `projects/demo/` | Demo, a website template marketplace (categories, search, live previews in device frames, cart, demo checkout) |
 | `projects/bazaarly/` | Bazaarly, a full online store (search, filters, product pages, cart, demo checkout, orders) |
 | `projects/asanka/` | Asanka, a restaurant website (menu, pickup ordering, table booking) |
 | `projects/taskboard/` | Taskboard, a drag-and-drop project board |
